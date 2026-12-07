@@ -1,7 +1,6 @@
 import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist';
 import { Swipeable } from 'react-native-gesture-handler';
@@ -12,6 +11,7 @@ import { useSplitsStore } from '../../src/features/splits';
 import { CreateSplitSheet } from '../../src/features/splits/components/CreateSplitSheet';
 import { Button } from '../../src/shared/components/Button';
 import { Icon } from '../../src/shared/components/Icon';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useCycleStore } from '../../src/features/splits/store/cycleStore';
 import { useHistory } from '../../src/features/history';
@@ -26,7 +26,6 @@ const FLOATING_CTA_GAP = 12;
 
 export default function SplitsScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { splits, isLoaded } = useSplitsList();
   const { getExercisesForSplit, reorderSplits, deleteSplit } = useSplitsStore();
   const { cycle, isLoaded: cycleLoaded, loadCycle } = useCycleStore();
@@ -169,12 +168,7 @@ export default function SplitsScreen() {
   if (splits.length === 0) {
     return (
       <View className="flex-1 bg-surface-0">
-        <View
-          className="px-5 pb-4"
-          style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-        >
-          <Text className={`text-text-primary ${textRoles.screenTitle}`}>Splits</Text>
-        </View>
+        <ScreenHeader title="Splits" />
         {/* One CTA, where the eye already is — the floating button would be a
             second accent target saying the same thing. */}
         <View className="flex-1 items-center justify-center px-8">
@@ -191,12 +185,7 @@ export default function SplitsScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Splits</Text>
-      </View>
+      <ScreenHeader title="Splits" />
 
       <DraggableFlatList
         data={splits}

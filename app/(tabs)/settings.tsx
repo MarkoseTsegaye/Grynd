@@ -1,6 +1,5 @@
 import React, { useEffect, useCallback, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, Switch, ScrollView, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View, Text, TouchableOpacity, Switch, ScrollView } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useRouter } from 'expo-router';
@@ -21,6 +20,7 @@ import {
   stepRestSeconds,
 } from '../../src/shared/lib/restDuration';
 import { Icon } from '../../src/shared/components/Icon';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { colors } from '../../src/shared/theme/colors';
 import { textRoles } from '../../src/shared/theme/typography';
 import type { Split, WorkoutCycle } from '../../src/features/splits/types';
@@ -79,7 +79,6 @@ function getCycleSummary(cycle: WorkoutCycle | null, splits: Split[]): string {
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { cycle, isLoaded: cycleLoaded, loadCycle, resetCyclePosition } = useCycleStore();
   const { splits, isLoaded: splitsLoaded, loadData } = useSplitsStore();
   const {
@@ -212,12 +211,7 @@ export default function SettingsScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Settings</Text>
-      </View>
+      <ScreenHeader title="Settings" />
 
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         <View className="px-5 mb-8">

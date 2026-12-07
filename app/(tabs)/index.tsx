@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useRouter } from 'expo-router';
@@ -18,11 +17,11 @@ import { Button } from '../../src/shared/components/Button';
 import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { useAuth } from '../../src/features/auth';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { splits, isLoaded } = useSplitsList();
   const { getExercisesForSplit } = useSplitsStore();
   const { sessions } = useHistory();
@@ -158,13 +157,10 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4 flex-row items-center justify-between"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Workouts</Text>
-        {!isUnconfigured && <SyncStatusDot size={9} />}
-      </View>
+      <ScreenHeader
+        title="Workouts"
+        right={!isUnconfigured ? <SyncStatusDot size={9} /> : undefined}
+      />
 
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {shouldShowSignInPrompt && (
