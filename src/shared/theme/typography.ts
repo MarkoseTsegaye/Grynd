@@ -1,5 +1,26 @@
-type SizeKey = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
+type SizeKey =
+  | '3xs'
+  | '2xs'
+  | 'xs'
+  | 'sm'
+  | 'base'
+  | 'lg'
+  | 'xl'
+  | '2xl'
+  | '3xl'
+  | '4xl';
 
+/**
+ * The scale used to floor at 14 px, which is larger than the dense workout
+ * surfaces need. The result was 56 inline `fontSize:` overrides at 10/11/12/
+ * 12.5/13 — and 39 of those sat on an element that had already been given a
+ * `textRoles` class, applying a role and then immediately overriding it. The
+ * app's real rendered scale was 13 sizes, not the 8 declared here.
+ *
+ * `3xs` and `2xs` are those two missing rungs. Nothing in the app should need
+ * an inline font size now; 11 px is the floor, which is where the tab bar sits
+ * and is as small as Inter stays legible on a dark background.
+ */
 export const typography = {
   fonts: {
     sans: 'Inter_400Regular',
@@ -9,6 +30,8 @@ export const typography = {
     monoBold: 'JetBrainsMono_700Bold',
   },
   sizes: {
+    '3xs': 11,
+    '2xs': 12,
     xs: 14,
     sm: 16,
     base: 18,
@@ -19,6 +42,8 @@ export const typography = {
     '4xl': 40,
   },
   lineHeights: {
+    '3xs': 14,
+    '2xs': 16,
     xs: 18,
     sm: 22,
     base: 26,
@@ -68,8 +93,16 @@ export const textRoles = {
   bodyMono: 'font-mono text-base',
   /** Secondary descriptions and helper text. */
   bodySmall: 'font-sans text-sm',
-  /** Metadata, timestamps, set labels. Matches tab bar label size (14px). */
+  /** Metadata, timestamps, set labels (14px). */
   caption: 'font-sans text-xs',
+  /** Dense metadata in tables and pads (12px). Replaces `fontSize: 12`. */
+  captionTight: 'font-sans text-2xs',
+  /** The floor — column headers, unit suffixes, ghost tags (11px).
+   *  Replaces `fontSize: 11`, the single most common inline override. */
+  captionMicro: 'font-sans text-3xs',
+  /** Tab bar labels (11px). The tab bar sets this size itself; the role exists
+   *  so the two cannot drift apart again. */
+  tabLabel: 'font-sans-medium text-3xs',
   /** Bold caption text in narrow containers (cycle day pills). */
   captionBold: 'font-sans-bold text-xs',
   /** Monospace caption (exercise counter). */
@@ -78,6 +111,10 @@ export const textRoles = {
   metric: 'font-mono text-sm',
   /** Emphasized inline numeric values. */
   metricBold: 'font-mono-bold text-sm',
+  /** Dense numeric values in tables and pads (12px). */
+  metricTight: 'font-mono text-2xs',
+  /** Dense emphasized numerics — ghost positions, deltas (11px). */
+  metricMicro: 'font-mono-bold text-3xs',
   /** Numeric values at body size (plate picker buttons). */
   metricBody: 'font-mono-bold text-base',
   /** Large numeric emphasis (set counts, plate totals). */
