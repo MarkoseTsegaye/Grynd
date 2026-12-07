@@ -8,6 +8,12 @@ interface Props {
   onPress: () => void;
   disabled?: boolean;
   accessibilityLabel?: string;
+  /**
+   * Which surface the chip sits on. Unselected chips need to be one step
+   * lighter than their background to read as a control at all — on `page`
+   * (surface-0) that is surface-1, inside a card (surface-1) it is surface-2.
+   */
+  tone?: 'page' | 'card';
 }
 
 /**
@@ -21,11 +27,20 @@ interface Props {
  * adjacent to same-purpose siblings, so a mis-tap picks a neighbouring
  * filter rather than doing something destructive.
  */
-export function Chip({ label, selected, onPress, disabled, accessibilityLabel }: Props) {
+export function Chip({
+  label,
+  selected,
+  onPress,
+  disabled,
+  accessibilityLabel,
+  tone = 'page',
+}: Props) {
+  const unselected = tone === 'card' ? 'bg-surface-2' : 'bg-surface-1';
+
   return (
     <TouchableOpacity
-      className={`rounded-lg px-4 h-10 items-center justify-center ${
-        selected ? 'bg-accent' : 'bg-surface-1'
+      className={`rounded-control px-4 h-10 items-center justify-center ${
+        selected ? 'bg-accent' : unselected
       } ${disabled ? 'opacity-40' : ''}`}
       onPress={onPress}
       disabled={disabled}

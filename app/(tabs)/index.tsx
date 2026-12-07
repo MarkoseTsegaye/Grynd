@@ -187,15 +187,15 @@ export default function HomeScreen() {
           ) : todayDay === null ? (
             <View>
               <Text className={`text-text-secondary ${textRoles.body}`}>No cycle configured.</Text>
-              <TouchableOpacity
-                className="mt-3 bg-surface-2 rounded-lg py-3 flex-row items-center justify-center gap-2"
-                onPress={() => router.push('/cycle')}
-                accessibilityLabel="Set up training cycle"
-                activeOpacity={0.7}
-              >
-                <Icon name="sync-circle" size={20} color="text-secondary" />
-                <Text className={`text-text-secondary ${textRoles.buttonLabel}`}>Set up cycle</Text>
-              </TouchableOpacity>
+              <View className="mt-3">
+                <Button
+                  label="Set up cycle"
+                  icon="sync-circle"
+                  variant="secondary"
+                  onPress={() => router.push('/cycle')}
+                  accessibilityLabel="Set up training cycle"
+                />
+              </View>
             </View>
           ) : todayDay.type === 'split' ? (
             <>
@@ -217,28 +217,22 @@ export default function HomeScreen() {
               )}
               <View className="flex-row items-center gap-2">
                 <View className="flex-1">
+                  {/* Starting the session is what this screen is for, so this
+                      is one of the few places `primary` is warranted. */}
                   {pausedMatchesToday && activeSession ? (
-                    <TouchableOpacity
-                      className="bg-accent rounded-lg py-3 flex-row items-center justify-center gap-2"
+                    <Button
+                      label={`Resume ${activeSession.splitName}`}
+                      icon="play-circle-outline"
                       onPress={handleResumePausedWorkout}
                       accessibilityLabel="Resume paused workout"
-                      activeOpacity={0.7}
-                    >
-                      <Icon name="play-circle-outline" size={20} color="surface-0" />
-                      <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>
-                        Resume {activeSession.splitName}
-                      </Text>
-                    </TouchableOpacity>
+                    />
                   ) : (
-                    <TouchableOpacity
-                      className="bg-accent rounded-lg py-3 flex-row items-center justify-center gap-2"
+                    <Button
+                      label="Start workout"
+                      icon="play-circle-outline"
                       onPress={() => todaySplit && startWorkoutForSplit(todaySplit.id)}
                       accessibilityLabel="Start today's workout"
-                      activeOpacity={0.7}
-                    >
-                      <Icon name="play-circle-outline" size={20} color="surface-0" />
-                      <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>Start workout</Text>
-                    </TouchableOpacity>
+                    />
                   )}
                 </View>
                 {/* Life happens off-cycle; without this the only way past a
@@ -263,15 +257,13 @@ export default function HomeScreen() {
                   {staleDayHint}
                 </Text>
               )}
-              <TouchableOpacity
-                className="bg-surface-2 rounded-lg py-3 flex-row items-center justify-center gap-2"
+              <Button
+                label="Mark rest done"
+                icon="arrow-right-circle-outline"
+                variant="ghost"
                 onPress={advanceCycle}
                 accessibilityLabel="Mark rest day done"
-                activeOpacity={0.7}
-              >
-                <Icon name="arrow-right-circle-outline" size={20} color="text-secondary" />
-                <Text className={`text-text-secondary ${textRoles.buttonLabel}`}>Mark rest done</Text>
-              </TouchableOpacity>
+              />
             </>
           )}
         </View>

@@ -22,6 +22,8 @@ import {
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { SkeletonList } from '../../src/shared/components/Skeleton';
+import { Button } from '../../src/shared/components/Button';
+import { Chip } from '../../src/shared/components/Chip';
 import { colors } from '../../src/shared/theme/colors';
 import { textRoles } from '../../src/shared/theme/typography';
 import type { Split, WorkoutCycle } from '../../src/features/splits/types';
@@ -310,17 +312,15 @@ export default function SettingsScreen() {
                     </TouchableOpacity>
                   </>
                 ) : (
-                  <TouchableOpacity
-                    className="flex-1 bg-accent rounded-lg py-3 items-center"
-                    onPress={handleSignIn}
-                    disabled={status === 'bootstrapping'}
-                    accessibilityLabel="Sign in"
-                    activeOpacity={0.7}
-                  >
-                    <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>
-                      Sign in
-                    </Text>
-                  </TouchableOpacity>
+                  <View className="flex-1">
+                    <Button
+                      label="Sign in"
+                      variant="secondary"
+                      onPress={handleSignIn}
+                      disabled={status === 'bootstrapping'}
+                      accessibilityLabel="Sign in"
+                    />
+                  </View>
                 )}
               </View>
             )}
@@ -338,22 +338,20 @@ export default function SettingsScreen() {
               </Text>
             </View>
             <View className="flex-row gap-1">
-              <TouchableOpacity
-                className={`px-3 py-1.5 rounded ${weightUnit === 'kg' ? 'bg-accent' : 'bg-surface-2'}`}
+              <Chip
+                label="kg"
+                tone="card"
+                selected={weightUnit === 'kg'}
                 onPress={() => weightUnit !== 'kg' && setWeightUnit('kg')}
                 accessibilityLabel="Weight unit, kilograms"
-                activeOpacity={0.7}
-              >
-                <Text className={`font-sans ${textRoles.bodySmall} ${weightUnit === 'kg' ? 'text-surface-0' : 'text-text-secondary'}`}>kg</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                className={`px-3 py-1.5 rounded ${weightUnit === 'lbs' ? 'bg-accent' : 'bg-surface-2'}`}
+              />
+              <Chip
+                label="lbs"
+                tone="card"
+                selected={weightUnit === 'lbs'}
                 onPress={() => weightUnit !== 'lbs' && setWeightUnit('lbs')}
                 accessibilityLabel="Weight unit, pounds"
-                activeOpacity={0.7}
-              >
-                <Text className={`font-sans ${textRoles.bodySmall} ${weightUnit === 'lbs' ? 'text-surface-0' : 'text-text-secondary'}`}>lbs</Text>
-              </TouchableOpacity>
+              />
             </View>
           </View>
 
@@ -366,29 +364,30 @@ export default function SettingsScreen() {
             <Text className={`text-text-secondary ${textRoles.bodySmall} mt-0.5 mb-3`}>
               Countdown starts after every logged set
             </Text>
-            <View className="flex-row flex-wrap gap-2">
+            {/* A wrapping row orphaned "Custom" on a second line; these scroll
+                instead, the same treatment History uses for its split filters. */}
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ gap: 8 }}
+            >
               {REST_PRESETS.map((seconds) => (
-                <TouchableOpacity
+                <Chip
                   key={seconds}
-                  className={`px-3 py-1.5 rounded ${!usingCustomRest && defaultRestSeconds === seconds ? 'bg-accent' : 'bg-surface-2'}`}
+                  label={`${seconds}s`}
+                  tone="card"
+                  selected={!usingCustomRest && defaultRestSeconds === seconds}
                   onPress={() => {
                     setCustomRestOpen(false);
                     if (defaultRestSeconds !== seconds) setDefaultRestSeconds(seconds);
                   }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: !usingCustomRest && defaultRestSeconds === seconds }}
                   accessibilityLabel={`Default rest, ${seconds} seconds`}
-                  activeOpacity={0.7}
-                >
-                  <Text
-                    className={`font-sans ${textRoles.bodySmall} ${!usingCustomRest && defaultRestSeconds === seconds ? 'text-surface-0' : 'text-text-secondary'}`}
-                  >
-                    {seconds}s
-                  </Text>
-                </TouchableOpacity>
+                />
               ))}
-              <TouchableOpacity
-                className={`px-3 py-1.5 rounded ${usingCustomRest ? 'bg-accent' : 'bg-surface-2'}`}
+              <Chip
+                label={usingCustomRest ? formatRestDuration(defaultRestSeconds) : 'Custom'}
+                tone="card"
+                selected={usingCustomRest}
                 onPress={() => {
                   // Start from the current value so switching to custom does
                   // not jump the timer to some unrelated default.
@@ -397,22 +396,13 @@ export default function SettingsScreen() {
                   }
                   setCustomRestOpen(true);
                 }}
-                accessibilityRole="button"
-                accessibilityState={{ selected: usingCustomRest }}
                 accessibilityLabel={
                   usingCustomRest
                     ? `Custom rest, ${defaultRestSeconds} seconds`
                     : 'Use a custom rest duration'
                 }
-                activeOpacity={0.7}
-              >
-                <Text
-                  className={`font-sans ${textRoles.bodySmall} ${usingCustomRest ? 'text-surface-0' : 'text-text-secondary'}`}
-                >
-                  {usingCustomRest ? formatRestDuration(defaultRestSeconds) : 'Custom'}
-                </Text>
-              </TouchableOpacity>
-            </View>
+              />
+            </ScrollView>
 
             {usingCustomRest && (
               <View className="flex-row items-center justify-between bg-surface-0 rounded-lg mt-3 px-2 py-2">

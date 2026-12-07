@@ -10,6 +10,7 @@ import { useSplitsList, SplitCard } from '../../src/features/splits';
 import { useSplitsStore } from '../../src/features/splits';
 import { CreateSplitSheet } from '../../src/features/splits/components/CreateSplitSheet';
 import { Button } from '../../src/shared/components/Button';
+import { shadow } from '../../src/shared/theme/elevation';
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { EmptyState } from '../../src/shared/components/EmptyState';
@@ -216,18 +217,14 @@ export default function SplitsScreen() {
         style={{ bottom: ctaBottomOffset }}
         pointerEvents="box-none"
       >
-          <View
-            style={{
-              shadowColor: '#000',
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.35,
-              shadowRadius: 8,
-              elevation: 8,
-            }}
-          >
+          {/* Secondary, not primary: creating a split is a once-a-month action,
+              and at full accent it was the loudest thing on a screen whose
+              actual content — your splits — sat in dim cards above it. */}
+          <View style={shadow('floating')}>
             <Button
               label="New split"
               icon="plus"
+              variant="secondary"
               onPress={() => void handleOpenCreate()}
               accessibilityLabel="Create new split"
             />
