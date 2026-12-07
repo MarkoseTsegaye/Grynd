@@ -241,7 +241,7 @@ export function FirstSetLineChart({
             ))}
           </View>
 
-          <Text className={`text-text-disabled ${textRoles.caption} mt-3 px-1`}>
+          <Text className={`text-text-secondary ${textRoles.caption} mt-3 px-1`}>
             {metric === 'e1rm'
               ? 'Estimated 1RM from the first set — rises when reps rise at the same weight'
               : 'Weight on the first set · dot size = reps · tap a point to inspect'}

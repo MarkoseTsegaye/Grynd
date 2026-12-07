@@ -178,7 +178,7 @@ export default function SplitsScreen() {
         {/* One CTA, where the eye already is — the floating button would be a
             second accent target saying the same thing. */}
         <View className="flex-1 items-center justify-center px-8">
-          <Icon name="dumbbell" size={48} color="text-disabled" />
+          <Icon name="dumbbell" size={48} color="text-secondary" />
           <Text className={`text-text-secondary ${textRoles.body} text-center mt-4 mb-6`}>
             Create your first split to get started.
           </Text>

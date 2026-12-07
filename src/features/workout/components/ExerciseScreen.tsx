@@ -151,7 +151,7 @@ export function ExerciseScreen({
       </View>
 
       {substitutionLabel && (
-        <Text className={`text-text-disabled ${textRoles.caption} mb-1`} numberOfLines={1}>
+        <Text className={`text-text-secondary ${textRoles.caption} mb-1`} numberOfLines={1}>
           {substitutionLabel}
         </Text>
       )}
@@ -200,7 +200,7 @@ export function ExerciseScreen({
             activeOpacity={0.7}
             className={overviewDisabled ? 'opacity-40' : ''}
           >
-            <Text className={`text-text-disabled ${textRoles.captionMono}`} style={{ fontSize: 11 }}>
+            <Text className={`text-text-secondary ${textRoles.captionMono}`} style={{ fontSize: 11 }}>
               {exerciseIndex + 1} / {totalExercises} · View all
             </Text>
           </TouchableOpacity>

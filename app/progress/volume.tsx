@@ -18,7 +18,7 @@ export default function VolumeProgressScreen() {
   if (chartData.status === 'empty') {
     return (
       <View className="flex-1 bg-surface-0 items-center justify-center px-8">
-        <Icon name="chart-line" size={48} color="text-disabled" />
+        <Icon name="chart-line" size={48} color="text-secondary" />
         <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
           No workout volume yet.{'\n'}Finish a session with logged sets to see progress here.
         </Text>

@@ -183,11 +183,11 @@ export default function ManageSplitScreen() {
             className="px-2 py-4"
             accessibilityLabel={`Drag to reorder ${exercise.name}`}
           >
-            <Icon name="drag-vertical" size={18} color="text-disabled" />
+            <Icon name="drag-vertical" size={18} color="text-secondary" />
           </TouchableOpacity>
 
           <Text
-            className={`text-text-disabled ${textRoles.metricBold}`}
+            className={`text-text-secondary ${textRoles.metricBold}`}
             style={{ width: 14, fontSize: 12 }}
           >
             {position}
@@ -219,7 +219,7 @@ export default function ManageSplitScreen() {
                 </View>
               )}
               {lastSet && (
-                <Text className={`text-text-disabled ${textRoles.metric}`} style={{ fontSize: 11 }}>
+                <Text className={`text-text-secondary ${textRoles.metric}`} style={{ fontSize: 11 }}>
                   last · {lastSet}
                 </Text>
               )}
@@ -290,7 +290,7 @@ export default function ManageSplitScreen() {
               hitSlop={10}
               activeOpacity={0.7}
             >
-              <Icon name="pencil-outline" size={16} color="text-disabled" />
+              <Icon name="pencil-outline" size={16} color="text-secondary" />
             </TouchableOpacity>
           </>
         )}
@@ -405,7 +405,7 @@ export default function ManageSplitScreen() {
               className="bg-surface-2 rounded-2xl items-center justify-center"
               style={{ width: 52, height: 52 }}
             >
-              <Icon name="dumbbell" size={24} color="text-disabled" />
+              <Icon name="dumbbell" size={24} color="text-secondary" />
             </View>
             <Text className={`text-text-primary ${textRoles.cardTitle}`}>
               Nothing in this split yet

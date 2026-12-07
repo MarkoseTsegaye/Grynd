@@ -74,7 +74,7 @@ export function WeightSummary({
               </Text>
             </View>
           ) : (
-            <Text className={`text-text-disabled ${textRoles.bodySmall}`}>
+            <Text className={`text-text-secondary ${textRoles.bodySmall}`}>
               Log a couple more weigh-ins
             </Text>
           )}

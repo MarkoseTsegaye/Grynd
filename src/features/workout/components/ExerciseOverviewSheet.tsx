@@ -109,14 +109,18 @@ export function ExerciseOverviewSheet({
             )}
           </View>
           <View className="flex-1">
+            {/* Upcoming rows were `text-disabled` (#3D3B38 on #141414 = 1.65:1),
+                which rendered the exercise name effectively invisible. Dimming
+                is carried by `text-secondary` (5.04:1) instead — still clearly
+                subordinate to the current row, but readable. */}
             <Text
-              className={`${textRoles.bodySmall} ${state === 'current' ? 'text-accent' : state === 'upcoming' ? 'text-text-disabled' : 'text-text-primary'}`}
+              className={`${textRoles.bodySmall} ${state === 'current' ? 'text-accent' : state === 'upcoming' ? 'text-text-secondary' : 'text-text-primary'}`}
               numberOfLines={1}
             >
               {item.exerciseName}
             </Text>
             {item.substitutedForExerciseName && (
-              <Text className={`text-text-disabled ${textRoles.caption}`} numberOfLines={1}>
+              <Text className={`text-text-secondary ${textRoles.caption}`} numberOfLines={1}>
                 Sub for {item.substitutedForExerciseName}
               </Text>
             )}

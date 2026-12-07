@@ -43,7 +43,7 @@ export function ExerciseProgressRow({ name, values, trend, onPress }: Props) {
       {hasSeries ? (
         <Sparkline values={values} tone={tone} />
       ) : (
-        <Text className={`text-text-disabled ${textRoles.caption}`}>
+        <Text className={`text-text-secondary ${textRoles.caption}`}>
           {values.length === 1 ? '1 session' : 'no data'}
         </Text>
       )}
@@ -83,7 +83,7 @@ export function ExerciseProgressRow({ name, values, trend, onPress }: Props) {
         <View style={{ minWidth: 52 }} />
       )}
 
-      <Icon name="chevron-right" size={20} color="text-disabled" />
+      <Icon name="chevron-right" size={20} color="text-secondary" />
     </TouchableOpacity>
   );
 }

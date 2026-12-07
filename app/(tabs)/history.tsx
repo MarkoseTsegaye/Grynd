@@ -97,7 +97,7 @@ export default function HistoryScreen() {
       <View className="flex-1 bg-surface-0">
         {header}
         <View className="flex-1 items-center justify-center px-8">
-          <Icon name="clipboard-text-outline" size={48} color="text-disabled" />
+          <Icon name="clipboard-text-outline" size={48} color="text-secondary" />
           <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
             No completed workouts yet.{'\n'}Finish a session to see it here.
           </Text>

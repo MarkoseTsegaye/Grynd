@@ -84,7 +84,7 @@ export default function ExerciseProgressScreen() {
 
       {points.length === 0 ? (
         <View className="items-center justify-center px-6 py-16">
-          <Icon name="chart-line" size={48} color="text-disabled" />
+          <Icon name="chart-line" size={48} color="text-secondary" />
           <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
             No first sets in this range yet.{'\n'}Log this exercise in a workout to unlock progress.
           </Text>

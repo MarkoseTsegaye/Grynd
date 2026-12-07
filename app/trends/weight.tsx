@@ -92,7 +92,7 @@ export default function BodyWeightScreen() {
     return (
       <View className="flex-1 bg-surface-0 px-5 pt-6">
         <View className="flex-1 items-center justify-center px-3">
-          <Icon name="scale-bathroom" size={48} color="text-disabled" />
+          <Icon name="scale-bathroom" size={48} color="text-secondary" />
           <Text className={`text-text-secondary ${textRoles.body} text-center mt-4 mb-6`}>
             Log your first weigh-in to start tracking.
           </Text>

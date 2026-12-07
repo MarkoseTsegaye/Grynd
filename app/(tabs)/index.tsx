@@ -180,7 +180,7 @@ export default function HomeScreen() {
         <View className="mx-5 mb-4 bg-surface-1 rounded-xl px-4 py-4">
           <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-1`}>TODAY</Text>
           {!cycleLoaded ? (
-            <Text className={`text-text-disabled ${textRoles.body}`}>Loading...</Text>
+            <Text className={`text-text-secondary ${textRoles.body}`}>Loading...</Text>
           ) : todayDay === null ? (
             <View>
               <Text className={`text-text-secondary ${textRoles.body}`}>No cycle configured.</Text>
@@ -294,7 +294,7 @@ export default function HomeScreen() {
 
         {splits.length === 0 && (
           <View className="flex-1 items-center justify-center px-8 py-16">
-            <Icon name="dumbbell" size={48} color="text-disabled" />
+            <Icon name="dumbbell" size={48} color="text-secondary" />
             <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
               No splits yet.{'\n'}Go to Splits to create one.
             </Text>

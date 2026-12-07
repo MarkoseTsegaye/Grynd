@@ -176,7 +176,7 @@ export default function TrendsScreen() {
         {/* Exercises, ranked by what's moving */}
         {momentum.isLoaded && momentum.isEmpty ? (
           <View className="bg-surface-1 rounded-lg px-4 py-6 items-center">
-            <Icon name="chart-line" size={40} color="text-disabled" />
+            <Icon name="chart-line" size={40} color="text-secondary" />
             <Text className={`text-text-secondary ${textRoles.body} text-center mt-3`}>
               Log a few workouts and your movers show up here.
             </Text>
