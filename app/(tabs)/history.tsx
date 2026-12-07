@@ -1,7 +1,6 @@
 import React, { useRef, useCallback, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { SectionList } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Swipeable } from 'react-native-gesture-handler';
 import * as Haptics from 'expo-haptics';
@@ -13,6 +12,9 @@ import {
 import { groupSessionsByPeriod } from '../../src/features/history/lib/groupSessions';
 import { Icon } from '../../src/shared/components/Icon';
 import { Chip } from '../../src/shared/components/Chip';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { EmptyState } from '../../src/shared/components/EmptyState';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { formatShortDate } from '../../src/shared/lib/date';
 import { textRoles } from '../../src/shared/theme/typography';
@@ -20,7 +22,6 @@ import type { WorkoutSession } from '../../src/features/workout/types';
 
 export default function HistoryScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { sessions, isLoaded, deleteSession } = useHistory();
   // Keyed by session id rather than a ref created inside renderItem —
   // that produced a fresh ref object on every render, so the
@@ -77,31 +78,27 @@ export default function HistoryScreen() {
     [handleDelete],
   );
 
-  const header = (
-    <View
-      className="px-5 pb-4"
-      // Web reads the notch from env(safe-area-inset-*) once viewport-fit=cover
-      // is set; the 56 floor keeps the header clear on devices without one.
-      style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-    >
-      <Text className={`text-text-primary ${textRoles.screenTitle}`}>History</Text>
-    </View>
-  );
+  const header = <ScreenHeader title="History" />;
 
   if (!isLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        {header}
+        <SkeletonList count={3} />
+      </View>
+    );
   }
 
   if (sessions.length === 0) {
     return (
       <View className="flex-1 bg-surface-0">
         {header}
-        <View className="flex-1 items-center justify-center px-8">
-          <Icon name="clipboard-text-outline" size={48} color="text-disabled" />
-          <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
-            No completed workouts yet.{'\n'}Finish a session to see it here.
-          </Text>
-        </View>
+        <EmptyState
+          icon="clipboard-text-outline"
+          title="No workouts yet"
+          message="Finish a session and it shows up here, with every set you logged."
+          action={{ label: 'Start a workout', icon: 'play-circle-outline', onPress: () => router.push('/') }}
+        />
       </View>
     );
   }

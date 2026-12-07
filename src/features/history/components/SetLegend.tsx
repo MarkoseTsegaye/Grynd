@@ -34,7 +34,7 @@ function DeltaChip({ up, count }: { up: boolean; count: string }) {
 export function SetLegend() {
   return (
     <View className="rounded-lg bg-surface-1 px-4 py-3 mb-4">
-      <Text className={`text-text-disabled ${textRoles.sectionLabel} mb-2`}>Reading a set</Text>
+      <Text className={`text-text-secondary ${textRoles.sectionLabel} mb-2`}>Reading a set</Text>
 
       <Row chip={<DeltaChip up count="3" />} text="Weight and reps both beat last session" />
       <Row chip={<DeltaChip up count="2" />} text="Net gain — traded reps for load, or the reverse" />

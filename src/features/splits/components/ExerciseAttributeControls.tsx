@@ -114,7 +114,7 @@ export function ExerciseAttributeControls({
       </Group>
 
       {!compact && plateLoaded && (
-        <Text className={`text-text-disabled ${textRoles.caption} mt-0.5`} style={{ fontSize: 11 }}>
+        <Text className={`text-text-secondary ${textRoles.caption} mt-0.5`} style={{ fontSize: 11 }}>
           Logging opens the plate pad and records the per-side load — no bar weight added.
         </Text>
       )}

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import {
@@ -29,6 +28,7 @@ import { useAuth } from '../../src/features/auth';
 import { Button } from '../../src/shared/components/Button';
 import { Icon } from '../../src/shared/components/Icon';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { dateKeyToday, formatDisplayDate } from '../../src/shared/lib/date';
 import { kgToLbs } from '../../src/shared/lib/weight';
 import { textRoles } from '../../src/shared/theme/typography';
@@ -43,7 +43,6 @@ import { textRoles } from '../../src/shared/theme/typography';
  */
 export default function TrendsScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const weightState = useWeightChartData();
   const upsertEntry = useWeightStore((s) => s.upsertEntry);
   const deleteEntry = useWeightStore((s) => s.deleteEntry);
@@ -90,13 +89,10 @@ export default function TrendsScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4 flex-row items-center justify-between"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Trends</Text>
-        {!isUnconfigured && <SyncStatusDot size={9} />}
-      </View>
+      <ScreenHeader
+        title="Trends"
+        right={!isUnconfigured ? <SyncStatusDot size={9} /> : undefined}
+      />
 
       <ScrollView
         className="flex-1"
@@ -176,7 +172,7 @@ export default function TrendsScreen() {
         {/* Exercises, ranked by what's moving */}
         {momentum.isLoaded && momentum.isEmpty ? (
           <View className="bg-surface-1 rounded-lg px-4 py-6 items-center">
-            <Icon name="chart-line" size={40} color="text-disabled" />
+            <Icon name="chart-line" size={40} color="text-secondary" />
             <Text className={`text-text-secondary ${textRoles.body} text-center mt-3`}>
               Log a few workouts and your movers show up here.
             </Text>

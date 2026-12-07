@@ -93,7 +93,7 @@ export function RestTimerBar({
         hitSlop={8}
         activeOpacity={0.7}
       >
-        <Icon name="close" size={16} color={isComplete ? 'accent' : 'text-disabled'} />
+        <Icon name="close" size={16} color={isComplete ? 'accent' : 'text-secondary'} />
       </TouchableOpacity>
     </View>
   );

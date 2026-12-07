@@ -140,7 +140,7 @@ export default function CycleScreen() {
             accessibilityLabel="Remove day"
             activeOpacity={0.7}
           >
-            <Icon name="close-circle" size={16} color="text-disabled" />
+            <Icon name="close-circle" size={16} color="text-secondary" />
           </TouchableOpacity>
         </View>
       </ScaleDecorator>
@@ -183,7 +183,7 @@ export default function CycleScreen() {
 
         {days.length === 0 ? (
           <View className="flex-1 items-center justify-center px-8">
-            <Icon name="sync-circle" size={48} color="text-disabled" />
+            <Icon name="sync-circle" size={48} color="text-secondary" />
             <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
               No cycle configured.{'\n'}Add split and rest days below.
             </Text>
@@ -243,7 +243,7 @@ export default function CycleScreen() {
           </View>
           {splits.length === 0 ? (
             <View className="px-5">
-              <Text className={`text-text-disabled ${textRoles.body}`} accessibilityLabel="No splits yet.">
+              <Text className={`text-text-secondary ${textRoles.body}`} accessibilityLabel="No splits yet.">
                 No splits yet.
               </Text>
             </View>

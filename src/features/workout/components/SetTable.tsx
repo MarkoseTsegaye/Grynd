@@ -169,7 +169,7 @@ function LoggedRow({
           hitSlop={8}
           activeOpacity={0.6}
         >
-          <Icon name="close-circle" size={15} color="text-disabled" />
+          <Icon name="close-circle" size={15} color="text-secondary" />
         </TouchableOpacity>
       </View>
 

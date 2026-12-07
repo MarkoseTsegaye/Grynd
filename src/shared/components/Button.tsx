@@ -4,10 +4,23 @@ import { Icon, type IconName } from './Icon';
 import { colors } from '../theme/colors';
 import { textRoles } from '../theme/typography';
 
+/**
+ * Button weights.
+ *
+ * The app used full-saturation accent for everything that mattered a little:
+ * "New split", "Sign in", "+ Edit today". On the Splits tab that made the
+ * brightest, largest element on screen a button you press once a month, while
+ * the splits themselves sat in dim grey cards above it.
+ *
+ * `primary` is now scarce on purpose — it belongs to the action a screen
+ * exists for, which in Grynd is almost always logging. `secondary` carries the
+ * accent in the label rather than the fill, so it still reads as *the* action
+ * on its screen without shouting across the whole app.
+ */
 interface Props {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'tertiary' | 'danger';
   size?: 'md' | 'sm';
   /** Leading glyph. Tinted to match the variant's label. */
   icon?: IconName;
@@ -17,14 +30,22 @@ interface Props {
   accessibilityLabel?: string;
 }
 
+// `sm` was h-9 (36 pt), under Apple's 44 pt minimum — which matters more here
+// than most apps, since these get pressed mid-set with chalk on your hands.
 const SIZES = {
   md: { frame: 'px-6 py-4', label: textRoles.buttonLabel, icon: 20 },
-  sm: { frame: 'px-3 h-9', label: textRoles.buttonLabelSmall, icon: 16 },
+  sm: { frame: 'px-4 h-tap', label: textRoles.buttonLabelSmall, icon: 16 },
 } as const;
 
 const VARIANTS = {
+  /** Reserved for the action a screen exists for. */
   primary: { frame: 'bg-accent', text: 'text-surface-0', tint: 'surface-0' },
+  /** The main action on a secondary surface — accent in the label, not the fill. */
+  secondary: { frame: 'bg-surface-2', text: 'text-accent', tint: 'accent' },
+  /** Neutral action with equal weight to its siblings. */
   ghost: { frame: 'bg-surface-2', text: 'text-text-primary', tint: 'text-primary' },
+  /** Lowest weight — an aside, or the second of two choices. */
+  tertiary: { frame: 'bg-transparent', text: 'text-accent', tint: 'accent' },
   danger: { frame: 'bg-danger', text: 'text-text-primary', tint: 'text-primary' },
 } as const;
 
@@ -44,7 +65,7 @@ export function Button({
 
   return (
     <TouchableOpacity
-      className={`flex-row items-center justify-center gap-2 rounded-lg ${s.frame} ${v.frame} ${
+      className={`flex-row items-center justify-center gap-2 rounded-control ${s.frame} ${v.frame} ${
         isBlocked ? 'opacity-40' : ''
       }`}
       onPress={onPress}

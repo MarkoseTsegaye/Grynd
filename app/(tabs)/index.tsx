@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useRouter } from 'expo-router';
@@ -18,11 +17,13 @@ import { Button } from '../../src/shared/components/Button';
 import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { EmptyState } from '../../src/shared/components/EmptyState';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { useAuth } from '../../src/features/auth';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { splits, isLoaded } = useSplitsList();
   const { getExercisesForSplit } = useSplitsStore();
   const { sessions } = useHistory();
@@ -57,7 +58,12 @@ export default function HomeScreen() {
   }, [historyLoaded, loadSessions]);
 
   if (!isLoaded || !sessionLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        <ScreenHeader title="Workouts" />
+        <SkeletonList count={3} />
+      </View>
+    );
   }
 
   const days = cycle?.days ?? [];
@@ -158,13 +164,10 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4 flex-row items-center justify-between"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Workouts</Text>
-        {!isUnconfigured && <SyncStatusDot size={9} />}
-      </View>
+      <ScreenHeader
+        title="Workouts"
+        right={!isUnconfigured ? <SyncStatusDot size={9} /> : undefined}
+      />
 
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {shouldShowSignInPrompt && (
@@ -180,19 +183,19 @@ export default function HomeScreen() {
         <View className="mx-5 mb-4 bg-surface-1 rounded-xl px-4 py-4">
           <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-1`}>TODAY</Text>
           {!cycleLoaded ? (
-            <Text className={`text-text-disabled ${textRoles.body}`}>Loading...</Text>
+            <Text className={`text-text-secondary ${textRoles.body}`}>Loading...</Text>
           ) : todayDay === null ? (
             <View>
               <Text className={`text-text-secondary ${textRoles.body}`}>No cycle configured.</Text>
-              <TouchableOpacity
-                className="mt-3 bg-surface-2 rounded-lg py-3 flex-row items-center justify-center gap-2"
-                onPress={() => router.push('/cycle')}
-                accessibilityLabel="Set up training cycle"
-                activeOpacity={0.7}
-              >
-                <Icon name="sync-circle" size={20} color="text-secondary" />
-                <Text className={`text-text-secondary ${textRoles.buttonLabel}`}>Set up cycle</Text>
-              </TouchableOpacity>
+              <View className="mt-3">
+                <Button
+                  label="Set up cycle"
+                  icon="sync-circle"
+                  variant="secondary"
+                  onPress={() => router.push('/cycle')}
+                  accessibilityLabel="Set up training cycle"
+                />
+              </View>
             </View>
           ) : todayDay.type === 'split' ? (
             <>
@@ -214,28 +217,22 @@ export default function HomeScreen() {
               )}
               <View className="flex-row items-center gap-2">
                 <View className="flex-1">
+                  {/* Starting the session is what this screen is for, so this
+                      is one of the few places `primary` is warranted. */}
                   {pausedMatchesToday && activeSession ? (
-                    <TouchableOpacity
-                      className="bg-accent rounded-lg py-3 flex-row items-center justify-center gap-2"
+                    <Button
+                      label={`Resume ${activeSession.splitName}`}
+                      icon="play-circle-outline"
                       onPress={handleResumePausedWorkout}
                       accessibilityLabel="Resume paused workout"
-                      activeOpacity={0.7}
-                    >
-                      <Icon name="play-circle-outline" size={20} color="surface-0" />
-                      <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>
-                        Resume {activeSession.splitName}
-                      </Text>
-                    </TouchableOpacity>
+                    />
                   ) : (
-                    <TouchableOpacity
-                      className="bg-accent rounded-lg py-3 flex-row items-center justify-center gap-2"
+                    <Button
+                      label="Start workout"
+                      icon="play-circle-outline"
                       onPress={() => todaySplit && startWorkoutForSplit(todaySplit.id)}
                       accessibilityLabel="Start today's workout"
-                      activeOpacity={0.7}
-                    >
-                      <Icon name="play-circle-outline" size={20} color="surface-0" />
-                      <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>Start workout</Text>
-                    </TouchableOpacity>
+                    />
                   )}
                 </View>
                 {/* Life happens off-cycle; without this the only way past a
@@ -260,15 +257,13 @@ export default function HomeScreen() {
                   {staleDayHint}
                 </Text>
               )}
-              <TouchableOpacity
-                className="bg-surface-2 rounded-lg py-3 flex-row items-center justify-center gap-2"
+              <Button
+                label="Mark rest done"
+                icon="arrow-right-circle-outline"
+                variant="ghost"
                 onPress={advanceCycle}
                 accessibilityLabel="Mark rest day done"
-                activeOpacity={0.7}
-              >
-                <Icon name="arrow-right-circle-outline" size={20} color="text-secondary" />
-                <Text className={`text-text-secondary ${textRoles.buttonLabel}`}>Mark rest done</Text>
-              </TouchableOpacity>
+              />
             </>
           )}
         </View>
@@ -293,11 +288,13 @@ export default function HomeScreen() {
         )}
 
         {splits.length === 0 && (
-          <View className="flex-1 items-center justify-center px-8 py-16">
-            <Icon name="dumbbell" size={48} color="text-disabled" />
-            <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
-              No splits yet.{'\n'}Go to Splits to create one.
-            </Text>
+          <View className="py-16">
+            <EmptyState
+              icon="dumbbell"
+              title="No splits yet"
+              message="Build one and it'll show up here, ready to start."
+              action={{ label: 'Create a split', icon: 'plus', onPress: () => router.push('/splits') }}
+            />
           </View>
         )}
       </ScrollView>

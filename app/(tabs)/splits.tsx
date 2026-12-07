@@ -1,7 +1,6 @@
 import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist';
 import { Swipeable } from 'react-native-gesture-handler';
@@ -11,7 +10,11 @@ import { useSplitsList, SplitCard } from '../../src/features/splits';
 import { useSplitsStore } from '../../src/features/splits';
 import { CreateSplitSheet } from '../../src/features/splits/components/CreateSplitSheet';
 import { Button } from '../../src/shared/components/Button';
+import { shadow } from '../../src/shared/theme/elevation';
 import { Icon } from '../../src/shared/components/Icon';
+import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { EmptyState } from '../../src/shared/components/EmptyState';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useCycleStore } from '../../src/features/splits/store/cycleStore';
 import { useHistory } from '../../src/features/history';
@@ -26,7 +29,6 @@ const FLOATING_CTA_GAP = 12;
 
 export default function SplitsScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { splits, isLoaded } = useSplitsList();
   const { getExercisesForSplit, reorderSplits, deleteSplit } = useSplitsStore();
   const { cycle, isLoaded: cycleLoaded, loadCycle } = useCycleStore();
@@ -117,7 +119,12 @@ export default function SplitsScreen() {
   );
 
   if (!isLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        <ScreenHeader title="Splits" />
+        <SkeletonList count={3} />
+      </View>
+    );
   }
 
   function renderItem({ item: split, drag, isActive }: { item: Split; drag: () => void; isActive: boolean }) {
@@ -169,21 +176,15 @@ export default function SplitsScreen() {
   if (splits.length === 0) {
     return (
       <View className="flex-1 bg-surface-0">
-        <View
-          className="px-5 pb-4"
-          style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-        >
-          <Text className={`text-text-primary ${textRoles.screenTitle}`}>Splits</Text>
-        </View>
+        <ScreenHeader title="Splits" />
         {/* One CTA, where the eye already is — the floating button would be a
             second accent target saying the same thing. */}
-        <View className="flex-1 items-center justify-center px-8">
-          <Icon name="dumbbell" size={48} color="text-disabled" />
-          <Text className={`text-text-secondary ${textRoles.body} text-center mt-4 mb-6`}>
-            Create your first split to get started.
-          </Text>
-          <Button label="Create your first split" icon="plus" onPress={() => void handleOpenCreate()} />
-        </View>
+        <EmptyState
+          icon="dumbbell"
+          title="No splits yet"
+          message="A split is the list of exercises you'll do in one session, in the order you'll do them."
+          action={{ label: 'Create your first split', icon: 'plus', onPress: () => void handleOpenCreate() }}
+        />
         {createSheet}
       </View>
     );
@@ -191,12 +192,7 @@ export default function SplitsScreen() {
 
   return (
     <View className="flex-1 bg-surface-0">
-      <View
-        className="px-5 pb-4"
-        style={{ paddingTop: Platform.OS === 'web' ? Math.max(insets.top + 8, 56) : 56 }}
-      >
-        <Text className={`text-text-primary ${textRoles.screenTitle}`}>Splits</Text>
-      </View>
+      <ScreenHeader title="Splits" />
 
       <DraggableFlatList
         data={splits}
@@ -221,18 +217,14 @@ export default function SplitsScreen() {
         style={{ bottom: ctaBottomOffset }}
         pointerEvents="box-none"
       >
-          <View
-            style={{
-              shadowColor: '#000',
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.35,
-              shadowRadius: 8,
-              elevation: 8,
-            }}
-          >
+          {/* Secondary, not primary: creating a split is a once-a-month action,
+              and at full accent it was the loudest thing on a screen whose
+              actual content — your splits — sat in dim cards above it. */}
+          <View style={shadow('floating')}>
             <Button
               label="New split"
               icon="plus"
+              variant="secondary"
               onPress={() => void handleOpenCreate()}
               accessibilityLabel="Create new split"
             />
