@@ -21,6 +21,7 @@ import {
 } from '../../src/shared/lib/restDuration';
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { colors } from '../../src/shared/theme/colors';
 import { textRoles } from '../../src/shared/theme/typography';
 import type { Split, WorkoutCycle } from '../../src/features/splits/types';
@@ -206,7 +207,12 @@ export default function SettingsScreen() {
   }, [canReset, resetCyclePosition]);
 
   if (!isReady) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        <ScreenHeader title="Settings" />
+        <SkeletonList count={4} />
+      </View>
+    );
   }
 
   return (

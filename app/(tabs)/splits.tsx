@@ -12,6 +12,8 @@ import { CreateSplitSheet } from '../../src/features/splits/components/CreateSpl
 import { Button } from '../../src/shared/components/Button';
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { EmptyState } from '../../src/shared/components/EmptyState';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { showDialog } from '../../src/shared/lib/dialog';
 import { useCycleStore } from '../../src/features/splits/store/cycleStore';
 import { useHistory } from '../../src/features/history';
@@ -116,7 +118,12 @@ export default function SplitsScreen() {
   );
 
   if (!isLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        <ScreenHeader title="Splits" />
+        <SkeletonList count={3} />
+      </View>
+    );
   }
 
   function renderItem({ item: split, drag, isActive }: { item: Split; drag: () => void; isActive: boolean }) {
@@ -171,13 +178,12 @@ export default function SplitsScreen() {
         <ScreenHeader title="Splits" />
         {/* One CTA, where the eye already is — the floating button would be a
             second accent target saying the same thing. */}
-        <View className="flex-1 items-center justify-center px-8">
-          <Icon name="dumbbell" size={48} color="text-secondary" />
-          <Text className={`text-text-secondary ${textRoles.body} text-center mt-4 mb-6`}>
-            Create your first split to get started.
-          </Text>
-          <Button label="Create your first split" icon="plus" onPress={() => void handleOpenCreate()} />
-        </View>
+        <EmptyState
+          icon="dumbbell"
+          title="No splits yet"
+          message="A split is the list of exercises you'll do in one session, in the order you'll do them."
+          action={{ label: 'Create your first split', icon: 'plus', onPress: () => void handleOpenCreate() }}
+        />
         {createSheet}
       </View>
     );

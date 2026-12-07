@@ -18,6 +18,8 @@ import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { EmptyState } from '../../src/shared/components/EmptyState';
+import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { useAuth } from '../../src/features/auth';
 
 export default function HomeScreen() {
@@ -56,7 +58,12 @@ export default function HomeScreen() {
   }, [historyLoaded, loadSessions]);
 
   if (!isLoaded || !sessionLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return (
+      <View className="flex-1 bg-surface-0">
+        <ScreenHeader title="Workouts" />
+        <SkeletonList count={3} />
+      </View>
+    );
   }
 
   const days = cycle?.days ?? [];
@@ -289,11 +296,13 @@ export default function HomeScreen() {
         )}
 
         {splits.length === 0 && (
-          <View className="flex-1 items-center justify-center px-8 py-16">
-            <Icon name="dumbbell" size={48} color="text-secondary" />
-            <Text className={`text-text-secondary ${textRoles.body} text-center mt-4`}>
-              No splits yet.{'\n'}Go to Splits to create one.
-            </Text>
+          <View className="py-16">
+            <EmptyState
+              icon="dumbbell"
+              title="No splits yet"
+              message="Build one and it'll show up here, ready to start."
+              action={{ label: 'Create a split', icon: 'plus', onPress: () => router.push('/splits') }}
+            />
           </View>
         )}
       </ScrollView>
