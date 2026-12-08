@@ -69,7 +69,6 @@ export default function WorkoutScreen() {
     toFailure, setToFailure,
     rir, setRir,
     notesInput, setNotesInput,
-    isLogging,
     isEditingSet, editingSetIndex,
     padCollapsed, togglePadCollapsed,
     openEditSet, cancelEditSet, handleConfirmSet, handleDeleteSet,
@@ -591,7 +590,6 @@ export default function WorkoutScreen() {
         isUnilateral={isUnilateral}
         setSide={setSide}
         onChangeSide={setSetSide}
-        isLogging={isLogging}
         onLog={handleConfirmSet}
         editingSetIndex={editingSetIndex}
         onEditSet={openEditSet}

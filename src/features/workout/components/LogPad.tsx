@@ -44,7 +44,6 @@ interface Props {
   onChangeSide: (side: 'left' | 'right') => void;
 
   isEditing: boolean;
-  isLogging: boolean;
   onLog: () => void;
   onCancelEdit: () => void;
 }
@@ -83,7 +82,6 @@ export function LogPad({
   setSide,
   onChangeSide,
   isEditing,
-  isLogging,
   onLog,
   onCancelEdit,
 }: Props) {
@@ -116,7 +114,7 @@ export function LogPad({
   const hasPlates = perSide.length > 0;
 
   const weightReady = mode === 'plates' ? hasPlates : parseFloat(weightValue) > 0;
-  const canLog = !isLogging && weightReady && parseInt(repValue, 10) > 0;
+  const canLog = weightReady && parseInt(repValue, 10) > 0;
 
   const weightText = mode === 'plates' ? formatWeight(computedWeightKg, weightUnit) : weightValue || '0';
 

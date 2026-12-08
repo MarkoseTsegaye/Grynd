@@ -3,6 +3,7 @@ import { showDialog } from '../../../shared/lib/dialog';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useWorkoutStore } from '../store/workoutStore';
 import { usePrefsStore } from '../../../shared/store/prefsStore';
+import { showToast } from '../../../shared/store/toastStore';
 import { useHaptics } from '../../../shared/hooks/useHaptics';
 import { useRestTimer } from './useRestTimer';
 import {
@@ -87,7 +88,6 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   const [toFailure, setToFailure] = useState(false);
   const [rir, setRir] = useState<number | undefined>(undefined);
   const [notesInput, setNotesInput] = useState('');
-  const [isLogging, setIsLogging] = useState(false);
   const [padCollapsed, setPadCollapsed] = useState(false);
 
   const [previousPerformances, setPreviousPerformances] = useState<
@@ -355,45 +355,56 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     const editingIndex = editingSetIndex;
     // Start rest after every newly logged set; skip when editing an existing set.
     const shouldStartRest = editingIndex === null;
-    setIsLogging(true);
-    try {
-      if (editingIndex !== null) {
-        await updateSet(
-          currentExercise.exerciseId,
-          editingIndex,
-          reps,
-          computedWeightKg,
-          effort,
-          notes,
-          plateMeta,
-          currentExercise.unilateral ? setSide : undefined,
-        );
-      } else {
-        await logSet(
-          currentExercise.exerciseId,
-          reps,
-          computedWeightKg,
-          effort,
-          notes,
-          plateMeta,
-          currentExercise.unilateral ? setSide : undefined,
-        );
-      }
-      impact();
 
-      // Keep the weight (or plate load) so back-to-back sets stay fast, but
-      // never carry this set's reps or metadata onto the next one. Saving an
-      // edit additionally drops back out of edit mode.
-      setEditingSetIndex(null);
-      setRepInput('');
-      resetSetMetadata();
+    // Both store actions update state synchronously and only *then* await the
+    // write, so the row is on screen the moment this call is made. Everything
+    // the lifter feels is therefore fired here, on that same tick, rather than
+    // after the await: previously the haptic, the reps reset and the rest timer
+    // all waited on a full JSON write of the session, and the Log button sat
+    // dimmed and dead for the duration.
+    const persisted =
+      editingIndex !== null
+        ? updateSet(
+            currentExercise.exerciseId,
+            editingIndex,
+            reps,
+            computedWeightKg,
+            effort,
+            notes,
+            plateMeta,
+            currentExercise.unilateral ? setSide : undefined,
+          )
+        : logSet(
+            currentExercise.exerciseId,
+            reps,
+            computedWeightKg,
+            effort,
+            notes,
+            plateMeta,
+            currentExercise.unilateral ? setSide : undefined,
+          );
 
-      if (shouldStartRest) {
-        startRestTimer(defaultRestSeconds);
-      }
-    } finally {
-      setIsLogging(false);
+    impact();
+
+    // Keep the weight (or plate load) so back-to-back sets stay fast, but
+    // never carry this set's reps or metadata onto the next one. Saving an
+    // edit additionally drops back out of edit mode.
+    setEditingSetIndex(null);
+    setRepInput('');
+    resetSetMetadata();
+
+    if (shouldStartRest) {
+      startRestTimer(defaultRestSeconds);
     }
+
+    // The set is in memory either way, and each write persists the whole
+    // session, so the next successful set re-saves this one — there is nothing
+    // to roll back. What the lifter needs to know is that it is not durable yet.
+    persisted.catch(() => {
+      showToast('Could not save that set. It will save with your next one.', {
+        tone: 'error',
+      });
+    });
   }, [
     repInput,
     computedWeightKg,
@@ -512,7 +523,6 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     setRir,
     notesInput,
     setNotesInput,
-    isLogging,
     padCollapsed,
     togglePadCollapsed,
     openEditSet,
