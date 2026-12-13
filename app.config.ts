@@ -34,11 +34,6 @@ const config: ExpoConfig = {
   backgroundColor: SURFACE_0,
   newArchEnabled: true,
   icon: './assets/icon.png',
-  splash: {
-    image: './assets/icon.png',
-    resizeMode: 'contain',
-    backgroundColor: SURFACE_0,
-  },
   assetBundlePatterns: ['**/*'],
   ios: {
     bundleIdentifier: BUNDLE_ID,
@@ -68,7 +63,22 @@ const config: ExpoConfig = {
   extra: {
     appEnv: APP_ENV,
   },
-  plugins: ['expo-router'],
+  plugins: [
+    'expo-router',
+    // Replaces the top-level `splash` key, which pointed at the full app icon
+    // (then a 1254 px, 1.3 MB image with a baked-in tile). The image is the
+    // mark alone; imageWidth matches LAUNCH_MARK_WIDTH in
+    // src/shared/components/LaunchMark.tsx so the hand-off does not jump.
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 160,
+        resizeMode: 'contain',
+        backgroundColor: SURFACE_0,
+      },
+    ],
+  ],
 };
 
 export default config;
