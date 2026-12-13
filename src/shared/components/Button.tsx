@@ -1,5 +1,6 @@
 import React from 'react';
-import { TouchableOpacity, Text, ActivityIndicator } from 'react-native';
+import { Text, ActivityIndicator } from 'react-native';
+import { PressableScale } from './PressableScale';
 import { Icon, type IconName } from './Icon';
 import { colors } from '../theme/colors';
 import { textRoles } from '../theme/typography';
@@ -79,7 +80,7 @@ export function Button({
   };
 
   return (
-    <TouchableOpacity
+    <PressableScale
       className={`flex-row items-center justify-center gap-2 rounded-control ${s.frame} ${v.frame} ${
         isBlocked ? 'opacity-40' : ''
       }`}
@@ -88,7 +89,6 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: !!isBlocked, busy: !!loading }}
       accessibilityLabel={accessibilityLabel ?? label}
-      activeOpacity={0.7}
     >
       {loading ? (
         <ActivityIndicator color={colors[v.tint]} />
@@ -98,6 +98,6 @@ export function Button({
           <Text className={`${v.text} ${s.label}`}>{label}</Text>
         </>
       )}
-    </TouchableOpacity>
+    </PressableScale>
   );
 }

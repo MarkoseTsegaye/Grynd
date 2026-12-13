@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
+import { PressableScale } from '../../../shared/components/PressableScale';
 import { Icon } from '../../../shared/components/Icon';
 import { textRoles } from '../../../shared/theme/typography';
 import { useHaptics } from '../../../shared/hooks/useHaptics';
@@ -16,24 +17,27 @@ export function NumberPad({ onKey }: { onKey: (key: string) => void }) {
   return (
     <View className="flex-row flex-wrap gap-2">
       {KEYS.map((key) => (
-        <TouchableOpacity
+        <PressableScale
           key={key}
-          className="bg-surface-1 rounded-lg items-center justify-center"
-          style={{ width: '31.5%', height: 48, flexGrow: 1 }}
+          // Width and flexGrow are row layout, so they sit on the outer
+          // wrapper; a percentage on the inner Pressable would resolve against
+          // the wrapper rather than the row.
+          containerStyle={{ width: '31.5%', flexGrow: 1 }}
+          className="bg-surface-1 rounded-control items-center justify-center"
+          style={{ height: 48 }}
           onPress={() => {
             selection();
             onKey(key);
           }}
           accessibilityRole="button"
           accessibilityLabel={key === 'del' ? 'Delete' : key === '.' ? 'Decimal point' : key}
-          activeOpacity={0.6}
         >
           {key === 'del' ? (
             <Icon name="backspace-outline" size={20} color="text-secondary" />
           ) : (
             <Text className={`text-text-primary ${textRoles.metricLarge}`}>{key}</Text>
           )}
-        </TouchableOpacity>
+        </PressableScale>
       ))}
     </View>
   );
