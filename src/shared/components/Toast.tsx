@@ -51,11 +51,18 @@ export function ToastHost() {
         zIndex: 110,
       }}
     >
+      {/* Reanimated's Animated.View does not receive NativeWind `className`
+          (there is no cssInterop for it), so it carries only the motion and
+          the shadow; everything visual lives on the plain View inside. Putting
+          the classes on Animated.View rendered a transparent, unpadded strip
+          of dark text — measured at bg rgba(0,0,0,0), padding 0. */}
       <Animated.View
         entering={FadeInUp.duration(180)}
         exiting={FadeOutUp.duration(140)}
-        className={`rounded-control px-4 py-3 flex-row items-center ${tone.frame}`}
         style={shadow('overlay')}
+      >
+      <View
+        className={`rounded-control px-4 py-3 flex-row items-center ${tone.frame}`}
         accessibilityRole="alert"
         accessibilityLiveRegion="polite"
       >
@@ -93,6 +100,7 @@ export function ToastHost() {
             {Platform.OS === 'web' ? '✕' : '×'}
           </Text>
         </TouchableOpacity>
+      </View>
       </Animated.View>
     </View>
   );

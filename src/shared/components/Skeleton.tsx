@@ -8,6 +8,7 @@ import Animated, {
   withSequence,
 } from 'react-native-reanimated';
 import { radius } from '../theme/radii';
+import { colors } from '../theme/colors';
 import { duration } from '../theme/motion';
 import { layout } from '../theme/spacing';
 
@@ -16,7 +17,6 @@ interface Props {
   height?: number;
   /** Defaults to the control radius; pass `radius.card` for block placeholders. */
   borderRadius?: number;
-  className?: string;
 }
 
 /**
@@ -27,7 +27,7 @@ interface Props {
  * than as progress. A skeleton keeps the layout stable, so content does not
  * jump into place when it lands.
  */
-export function Skeleton({ width = '100%', height = 16, borderRadius, className }: Props) {
+export function Skeleton({ width = "100%", height = 16, borderRadius }: Props) {
   const opacity = useSharedValue(0.5);
 
   useEffect(() => {
@@ -47,8 +47,17 @@ export function Skeleton({ width = '100%', height = 16, borderRadius, className 
     <Animated.View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      className={`bg-surface-2 ${className ?? ''}`}
-      style={[{ width, height, borderRadius: borderRadius ?? radius.control }, style]}
+      // Inline, not className: Reanimated's Animated.View gets no NativeWind
+      // interop, so a bg-surface-2 class here rendered nothing at all.
+      style={[
+        {
+          width,
+          height,
+          borderRadius: borderRadius ?? radius.control,
+          backgroundColor: colors['surface-2'],
+        },
+        style,
+      ]}
     />
   );
 }
