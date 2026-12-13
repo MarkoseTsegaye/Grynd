@@ -97,15 +97,21 @@ export function LogPad({
     setPanel('none');
   }, [mode]);
 
+  const decimalAllowed = mode === 'straight' && active === 'weight';
+
   const handleKey = useCallback(
     (key: string) => {
-      if (mode === 'straight' && active === 'weight') {
-        onChangeWeight(applyKey(weightValue, key, { decimal: true, maxLen: 6 }));
-      } else {
-        onChangeReps(applyKey(repValue, key, { decimal: false, maxLen: 3 }));
-      }
+      const current = decimalAllowed ? weightValue : repValue;
+      const next = decimalAllowed
+        ? applyKey(weightValue, key, { decimal: true, maxLen: 6 })
+        : applyKey(repValue, key, { decimal: false, maxLen: 3 });
+      if (decimalAllowed) onChangeWeight(next);
+      else onChangeReps(next);
+      // Unchanged means rejected — a full field or a second decimal point.
+      // Backspace on an empty field is not worth a warning buzz.
+      return key === 'del' || next !== current;
     },
-    [mode, active, weightValue, repValue, onChangeWeight, onChangeReps],
+    [decimalAllowed, weightValue, repValue, onChangeWeight, onChangeReps],
   );
 
   const perSide = Object.entries(plates)
@@ -374,7 +380,7 @@ export function LogPad({
         />
       ) : (
         <View className="mb-2">
-          <NumberPad onKey={handleKey} />
+          <NumberPad onKey={handleKey} disabledKeys={decimalAllowed ? [] : ['.']} />
         </View>
       )}
 
