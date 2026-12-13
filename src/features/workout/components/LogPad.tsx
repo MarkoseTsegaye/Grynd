@@ -180,7 +180,7 @@ export function LogPad({
           {(['left', 'right'] as const).map((side) => (
             <TouchableOpacity
               key={side}
-              className={`flex-1 h-9 rounded-lg items-center justify-center ${setSide === side ? 'bg-accent' : 'bg-surface-2'}`}
+              className={`flex-1 h-tap rounded-control items-center justify-center ${setSide === side ? 'bg-accent' : 'bg-surface-2'}`}
               onPress={() => { selection(); onChangeSide(side); }}
               accessibilityRole="button"
               accessibilityState={{ selected: setSide === side }}
@@ -297,8 +297,7 @@ export function LogPad({
               return (
                 <TouchableOpacity
                   key={option}
-                  className={`flex-1 rounded-lg items-center justify-center ${selected ? 'bg-accent' : 'bg-surface-2'}`}
-                  style={{ height: 40 }}
+                  className={`flex-1 rounded-control items-center justify-center h-tap ${selected ? 'bg-accent' : 'bg-surface-2'}`}
                   onPress={() => { selection(); onChangeRir(option); }}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
@@ -460,8 +459,7 @@ function MetaChip({
 
   return (
     <TouchableOpacity
-      className={`flex-1 rounded-lg flex-row items-center justify-center gap-1 border ${tone}`}
-      style={{ height: 36 }}
+      className={`flex-1 rounded-control flex-row items-center justify-center gap-1 border h-tap ${tone}`}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: active, expanded: open }}

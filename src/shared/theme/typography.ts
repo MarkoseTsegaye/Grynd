@@ -100,6 +100,8 @@ export const textRoles = {
   /** The floor — column headers, unit suffixes, ghost tags (11px).
    *  Replaces `fontSize: 11`, the single most common inline override. */
   captionMicro: 'font-sans text-3xs',
+  /** Monospace at the floor — counters such as the workout's "N / N" (11px). */
+  captionMicroMono: 'font-mono text-3xs',
   /** Tab bar labels (11px). The tab bar sets this size itself; the role exists
    *  so the two cannot drift apart again. */
   tabLabel: 'font-sans-medium text-3xs',

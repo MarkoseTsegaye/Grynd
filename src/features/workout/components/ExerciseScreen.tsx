@@ -183,27 +183,28 @@ export function ExerciseScreen({
           accessibilityLabel="Cancel workout"
           accessibilityRole="button"
           activeOpacity={0.7}
-          className="bg-surface-1 rounded-lg items-center justify-center"
-          style={{ width: 34, height: 34 }}
+          className="bg-surface-1 rounded-control items-center justify-center w-tap h-tap"
         >
           <Icon name="close" size={18} color="text-secondary" />
         </TouchableOpacity>
 
-        <View className="flex-1 items-center gap-1">
+        {/* The dots and the "N / N · View all" line are one target now. The
+            line alone was the only way into the exercise overview and stood
+            ~18 pt tall with no padding — far under the 44 pt minimum for a
+            one-handed tap mid-set. */}
+        <TouchableOpacity
+          onPress={onOpenOverview}
+          disabled={overviewDisabled || !onOpenOverview}
+          accessibilityLabel="View all exercises"
+          accessibilityRole="button"
+          activeOpacity={0.7}
+          className={`flex-1 items-center justify-center gap-1 min-h-tap ${overviewDisabled ? 'opacity-40' : ''}`}
+        >
           <DotProgress current={exerciseIndex} total={totalExercises} />
-          <TouchableOpacity
-            onPress={onOpenOverview}
-            disabled={overviewDisabled || !onOpenOverview}
-            accessibilityLabel="View all exercises"
-            accessibilityRole="button"
-            activeOpacity={0.7}
-            className={overviewDisabled ? 'opacity-40' : ''}
-          >
-            <Text className={`text-text-secondary ${textRoles.captionMono}`} style={{ fontSize: 11 }}>
-              {exerciseIndex + 1} / {totalExercises} · View all
-            </Text>
-          </TouchableOpacity>
-        </View>
+          <Text className={`text-text-secondary ${textRoles.captionMicroMono}`}>
+            {exerciseIndex + 1} / {totalExercises} · View all
+          </Text>
+        </TouchableOpacity>
 
         {/* Where this exercise sat last time you ran this split — the same
             idea as SetTable's LAST ghost rows, one level up. It sits beside
@@ -229,8 +230,7 @@ export function ExerciseScreen({
           ) : null}
           {isLastExercise ? (
             <TouchableOpacity
-              className="bg-success rounded-lg px-3 flex-row items-center gap-1"
-              style={{ height: 34 }}
+              className="bg-success rounded-control px-3 flex-row items-center gap-1 h-tap"
               onPress={onFinish}
               accessibilityLabel="Finish workout"
               accessibilityRole="button"
@@ -240,7 +240,8 @@ export function ExerciseScreen({
               <Text className={`text-surface-0 ${textRoles.buttonLabelSmall}`}>Finish</Text>
             </TouchableOpacity>
           ) : !previousPosition ? (
-            <View style={{ width: 34 }} />
+            // Balances the 44 pt cancel button so the progress stays centred.
+            <View className="w-tap" />
           ) : null}
         </View>
       </View>
