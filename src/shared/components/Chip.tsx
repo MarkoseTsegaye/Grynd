@@ -1,6 +1,8 @@
 import React from 'react';
-import { TouchableOpacity, Text } from 'react-native';
+import { Text } from 'react-native';
+import { PressableScale } from './PressableScale';
 import { textRoles } from '../theme/typography';
+import { useHaptics } from '../hooks/useHaptics';
 
 interface Props {
   label: string;
@@ -36,18 +38,24 @@ export function Chip({
   tone = 'page',
 }: Props) {
   const unselected = tone === 'card' ? 'bg-surface-2' : 'bg-surface-1';
+  const { selection } = useHaptics();
 
   return (
-    <TouchableOpacity
+    <PressableScale
       className={`rounded-control px-4 h-10 items-center justify-center ${
         selected ? 'bg-accent' : unselected
       } ${disabled ? 'opacity-40' : ''}`}
-      onPress={onPress}
+      // Picking one of N is exactly what selectionAsync is for, and putting it
+      // here covers every filter and toggle in the app at once — before this,
+      // none of the twelve fired anything.
+      onPress={() => {
+        selection();
+        onPress();
+      }}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ selected, disabled: !!disabled }}
       accessibilityLabel={accessibilityLabel ?? label}
-      activeOpacity={0.7}
     >
       <Text
         className={`${textRoles.toggleLabel} ${
@@ -56,6 +64,6 @@ export function Chip({
       >
         {label}
       </Text>
-    </TouchableOpacity>
+    </PressableScale>
   );
 }

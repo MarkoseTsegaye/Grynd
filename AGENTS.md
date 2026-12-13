@@ -77,17 +77,34 @@ label, muted fill) for a screen's main action, `ghost` for neutral siblings,
 
 `src/shared/components/` — reach for these before hand-rolling:
 `ScreenHeader`, `Button`, `Chip`, `Badge`, `Icon`, `NumericInput`,
-`EmptyState`, `Skeleton` / `SkeletonCard` / `SkeletonList`.
+`EmptyState`, `Skeleton` / `SkeletonCard` / `SkeletonList`, `PressableScale`,
+and the toast host (`ToastHost`, mounted once in `app/_layout.tsx`).
+
+`Button`, `Chip` and the number pad already scale on press and fire haptics —
+do not add either at the call site.
 
 ## Patterns
 
 - **State:** Zustand stores in `src/features/*/store/`. Persist via storage adapters, not raw AsyncStorage in components.
-- **Styling:** `className` via NativeWind. Bottom sheets need inline `style` — the
-  `BottomSheetView → gesture-handler → react-native-web` chain drops `className` on web.
+- **Writes stay optimistic.** Store actions set state, then await the write.
+  Callers fire user feedback (haptic, field reset, timers) on the tap, not after
+  the `await` — see `useWorkout.handleConfirmSet`.
+- **Failures are surfaced, not swallowed:** `showToast(message, { tone: 'error' })`
+  from `src/shared/store/toastStore.ts` works from stores and hooks as well as components.
+- **Styling:** `className` via NativeWind. Two places it is silently dropped:
+  - bottom sheets on web — the `BottomSheetView → gesture-handler → react-native-web`
+    chain loses it; use inline `style`.
+  - **Reanimated's `Animated.View`** — it gets no NativeWind interop. Put motion and
+    layout on the `Animated.View` and every visual class on a plain `View` (or
+    `Pressable`) inside it. Getting this wrong renders a transparent, unpadded box.
 - **Headers:** Tab roots use `ScreenHeader` (handles the safe-area inset itself —
   do not add `paddingTop`). Stack-pushed screens use the `stackHeader` const in `app/_layout.tsx`.
-- **Haptics:** `useHaptics()` — `light`, `impact` (medium), `success`. There is no
-  `medium` or `heavy`; this doc claimed otherwise and calling them threw.
+- **Haptics:** `useHaptics()`, ordered by weight — `selection` (keypress, toggle),
+  `light`, `impact` (medium; a logged set), `heavy` (a new personal best),
+  `success` (workout finished, rest over), `warning` (destructive or rejected input).
+  There is no `medium`; use `impact`.
+- **List animation:** key rows by something stable — not the index — or a removal
+  remounts every row after it and replays their entrances. See `stableSetKeys`.
 - **IDs:** `src/shared/lib/id.ts` for UUID generation.
 
 ## Anti-patterns

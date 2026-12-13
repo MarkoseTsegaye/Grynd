@@ -3,7 +3,10 @@ import { showDialog } from '../../../shared/lib/dialog';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useWorkoutStore } from '../store/workoutStore';
 import { usePrefsStore } from '../../../shared/store/prefsStore';
+import { showToast } from '../../../shared/store/toastStore';
 import { useHaptics } from '../../../shared/hooks/useHaptics';
+import { useHistoryStore } from '../../history';
+import { isSetPersonalBest } from '../lib/livePersonalBest';
 import { useRestTimer } from './useRestTimer';
 import {
   getPreviousPerformance,
@@ -62,7 +65,7 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   } = useWorkoutStore();
   const { weightUnit, defaultRestSeconds, loadPrefs, isLoaded: prefsLoaded, setWeightUnit } =
     usePrefsStore();
-  const { impact, light } = useHaptics();
+  const { impact, light, heavy, success, selection } = useHaptics();
   const {
     start: startRestTimer,
     reset: resetRestTimer,
@@ -74,7 +77,7 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     remainingMs: restTimerRemainingMs,
     progress: restTimerProgress,
     isVisible: restTimerVisible,
-  } = useRestTimer(light);
+  } = useRestTimer(success);
 
   const [overviewSheetVisible, setOverviewSheetVisible] = useState(false);
   const [substituteSheetVisible, setSubstituteSheetVisible] = useState(false);
@@ -87,7 +90,6 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   const [toFailure, setToFailure] = useState(false);
   const [rir, setRir] = useState<number | undefined>(undefined);
   const [notesInput, setNotesInput] = useState('');
-  const [isLogging, setIsLogging] = useState(false);
   const [padCollapsed, setPadCollapsed] = useState(false);
 
   const [previousPerformances, setPreviousPerformances] = useState<
@@ -355,45 +357,73 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     const editingIndex = editingSetIndex;
     // Start rest after every newly logged set; skip when editing an existing set.
     const shouldStartRest = editingIndex === null;
-    setIsLogging(true);
-    try {
-      if (editingIndex !== null) {
-        await updateSet(
-          currentExercise.exerciseId,
-          editingIndex,
-          reps,
-          computedWeightKg,
-          effort,
-          notes,
-          plateMeta,
-          currentExercise.unilateral ? setSide : undefined,
-        );
-      } else {
-        await logSet(
-          currentExercise.exerciseId,
-          reps,
-          computedWeightKg,
-          effort,
-          notes,
-          plateMeta,
-          currentExercise.unilateral ? setSide : undefined,
-        );
-      }
+
+    // Both store actions update state synchronously and only *then* await the
+    // write, so the row is on screen the moment this call is made. Everything
+    // the lifter feels is therefore fired here, on that same tick, rather than
+    // after the await: previously the haptic, the reps reset and the rest timer
+    // all waited on a full JSON write of the session, and the Log button sat
+    // dimmed and dead for the duration.
+    const persisted =
+      editingIndex !== null
+        ? updateSet(
+            currentExercise.exerciseId,
+            editingIndex,
+            reps,
+            computedWeightKg,
+            effort,
+            notes,
+            plateMeta,
+            currentExercise.unilateral ? setSide : undefined,
+          )
+        : logSet(
+            currentExercise.exerciseId,
+            reps,
+            computedWeightKg,
+            effort,
+            notes,
+            plateMeta,
+            currentExercise.unilateral ? setSide : undefined,
+          );
+
+    // A PR is the one moment in a session worth interrupting for, and until
+    // now it was only noticed after the workout ended, in the summary. A
+    // normal set stays a crisp Medium; a best-ever set gets Heavy and says so.
+    const isPr =
+      editingIndex === null &&
+      isSetPersonalBest(
+        plannedIdOf(currentExercise),
+        { weightKg: computedWeightKg, reps },
+        useHistoryStore.getState().sessions,
+        session?.id,
+      );
+
+    if (isPr) {
+      heavy();
+      showToast(`New best on ${currentExercise.exerciseName}`, { tone: 'success' });
+    } else {
       impact();
-
-      // Keep the weight (or plate load) so back-to-back sets stay fast, but
-      // never carry this set's reps or metadata onto the next one. Saving an
-      // edit additionally drops back out of edit mode.
-      setEditingSetIndex(null);
-      setRepInput('');
-      resetSetMetadata();
-
-      if (shouldStartRest) {
-        startRestTimer(defaultRestSeconds);
-      }
-    } finally {
-      setIsLogging(false);
     }
+
+    // Keep the weight (or plate load) so back-to-back sets stay fast, but
+    // never carry this set's reps or metadata onto the next one. Saving an
+    // edit additionally drops back out of edit mode.
+    setEditingSetIndex(null);
+    setRepInput('');
+    resetSetMetadata();
+
+    if (shouldStartRest) {
+      startRestTimer(defaultRestSeconds);
+    }
+
+    // The set is in memory either way, and each write persists the whole
+    // session, so the next successful set re-saves this one — there is nothing
+    // to roll back. What the lifter needs to know is that it is not durable yet.
+    persisted.catch(() => {
+      showToast('Could not save that set. It will save with your next one.', {
+        tone: 'error',
+      });
+    });
   }, [
     repInput,
     computedWeightKg,
@@ -446,10 +476,11 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   }, [finishWorkout, resetRestTimer]);
 
   const toggleWeightMode = useCallback(() => {
+    selection();
     setWeightMode((m) => (m === 'straight' ? 'plates' : 'straight'));
     setWeightInput('');
     setPlates({});
-  }, []);
+  }, [selection]);
 
   const addPlate = useCallback((weight: number) => {
     setPlates((prev) => ({ ...prev, [weight]: (prev[weight] ?? 0) + 1 }));
@@ -468,11 +499,12 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   }, []);
 
   const toggleUnit = useCallback(() => {
+    selection();
     const next = weightUnit === 'kg' ? 'lbs' : 'kg';
     setWeightUnit(next);
     setWeightInput('');
     setPlates({});
-  }, [weightUnit, setWeightUnit]);
+  }, [selection, weightUnit, setWeightUnit]);
 
   const substitutionLabel = currentExercise?.substitutedForExerciseName
     ? `Substitute for ${currentExercise.substitutedForExerciseName}`
@@ -512,7 +544,6 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     setRir,
     notesInput,
     setNotesInput,
-    isLogging,
     padCollapsed,
     togglePadCollapsed,
     openEditSet,

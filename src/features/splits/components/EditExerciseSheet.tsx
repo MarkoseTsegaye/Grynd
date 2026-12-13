@@ -93,6 +93,7 @@ export function EditExerciseSheet({ sheetRef, exercise, onSave, onRemove, onClos
           placeholder="Exercise name"
           placeholderTextColor={colors['text-secondary']}
           accessibilityLabel="Exercise name"
+          returnKeyType="done"
           style={
             Platform.OS === 'web'
               ? {

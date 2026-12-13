@@ -7,6 +7,18 @@ import { compareSets } from '../../history/lib/compareSetPerformance';
 import { SetProgressIndicator } from '../../history/components/SetProgressIndicator';
 import { getEffortLabels } from '../lib/effort';
 import type { LoggedSet } from '../types';
+import { stableSetKeys } from '../lib/stableSetKeys';
+import { duration } from '../../../shared/theme/motion';
+import Animated, {
+  FadeInDown,
+  FadeOut,
+  LayoutAnimationConfig,
+  LinearTransition,
+} from 'react-native-reanimated';
+
+const ROW_ENTER = FadeInDown.duration(duration.base);
+const ROW_EXIT = FadeOut.duration(duration.fast);
+const ROW_LAYOUT = LinearTransition.duration(duration.base);
 
 interface Props {
   sets: LoggedSet[];
@@ -40,6 +52,8 @@ export function SetTable({
 }: Props) {
   const ghostSets = previousSets.slice(sets.length);
   const isEmpty = sets.length === 0 && ghostSets.length === 0;
+  const setKeys = stableSetKeys(sets);
+  const ghostKeys = stableSetKeys(ghostSets, 'ghost-');
 
   return (
     <View className="flex-1">
@@ -67,27 +81,43 @@ export function SetTable({
           </Text>
         )}
 
-        {sets.map((set, i) => (
-          <LoggedRow
-            key={`${set.loggedAt}-${i}`}
-            index={i}
-            set={set}
-            priorSet={previousSets[i]}
-            weightUnit={weightUnit}
-            isEditing={editingSetIndex === i}
-            onEdit={() => onEditSet(i)}
-            onDelete={() => onDeleteSet(i)}
-          />
-        ))}
+        {/* Logging a set used to be a hard cut: the new row appeared, the
+            ghost it replaced vanished and every row below jumped. Rows now
+            fade in, out, and slide into place. `skipEntering` stops the rows
+            already there from all animating in when you open an exercise —
+            only sets added after mount do. The Animated.View wrappers carry
+            no classes (NativeWind does not reach them); rows keep their own. */}
+        <LayoutAnimationConfig skipEntering>
+          {sets.map((set, i) => (
+            <Animated.View
+              key={setKeys[i]}
+              entering={ROW_ENTER}
+              exiting={ROW_EXIT}
+              layout={ROW_LAYOUT}
+            >
+              <LoggedRow
+                index={i}
+                set={set}
+                priorSet={previousSets[i]}
+                weightUnit={weightUnit}
+                isEditing={editingSetIndex === i}
+                onEdit={() => onEditSet(i)}
+                onDelete={() => onDeleteSet(i)}
+              />
+            </Animated.View>
+          ))}
 
-        {ghostSets.map((set, i) => (
-          <GhostRow
-            key={`ghost-${set.loggedAt}-${i}`}
-            setNumber={sets.length + i + 1}
-            set={set}
-            weightUnit={weightUnit}
-          />
-        ))}
+          {ghostSets.map((set, i) => (
+            <Animated.View
+              key={ghostKeys[i]}
+              entering={ROW_ENTER}
+              exiting={ROW_EXIT}
+              layout={ROW_LAYOUT}
+            >
+              <GhostRow setNumber={sets.length + i + 1} set={set} weightUnit={weightUnit} />
+            </Animated.View>
+          ))}
+        </LayoutAnimationConfig>
       </ScrollView>
     </View>
   );

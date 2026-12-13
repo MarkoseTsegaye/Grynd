@@ -1,4 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { duration } from '../../../shared/theme/motion';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Icon } from '../../../shared/components/Icon';
 import { textRoles } from '../../../shared/theme/typography';
@@ -10,6 +17,41 @@ function formatRemaining(ms: number): string {
   const seconds = totalSec % 60;
   return `${minutes}:${seconds.toString().padStart(2, '0')}`;
 }
+
+/**
+ * The fill used to be a plain width percentage recomputed by a once-a-second
+ * interval, so it stepped in ~1% jumps rather than draining. Each tick now
+ * tweens linearly over the second until the next one, which reads as a
+ * continuous drain; adding time (+15s) jumps the value *up*, and that gets a
+ * short ease instead so it does not crawl backwards for a full second.
+ *
+ * Layout only on the Animated.View — it gets no NativeWind interop — and the
+ * tinted classes on the plain View inside it.
+ */
+function DrainingFill({ progress, running }: { progress: number; running: boolean }) {
+  const fill = useSharedValue(progress);
+
+  useEffect(() => {
+    const draining = running && progress <= fill.value;
+    fill.value = draining
+      ? withTiming(progress, { duration: TICK_MS, easing: Easing.linear })
+      : withTiming(progress, { duration: duration.base });
+  }, [progress, running, fill]);
+
+  const animated = useAnimatedStyle(() => ({ width: `${fill.value * 100}%` }));
+
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[{ position: 'absolute', left: 0, top: 0, bottom: 0 }, animated]}
+    >
+      <View className="flex-1 bg-accent/10 border-r border-accent/40" />
+    </Animated.View>
+  );
+}
+
+/** Matches useRestTimer's interval, so each tween ends as the next tick lands. */
+const TICK_MS = 1000;
 
 interface Props {
   status: RestTimerStatus;
@@ -44,13 +86,7 @@ export function RestTimerBar({
       style={{ height: 40 }}
     >
       {/* Countdown as a draining fill */}
-      {!isComplete && (
-        <View
-          className="absolute left-0 top-0 bottom-0 bg-accent/10 border-r border-accent/40"
-          style={{ width: `${Math.round(progress * 100)}%` }}
-          pointerEvents="none"
-        />
-      )}
+      {!isComplete && <DrainingFill progress={progress} running={isRunning} />}
 
       <TouchableOpacity
         className="flex-row items-center gap-2 flex-1 h-full pl-3"

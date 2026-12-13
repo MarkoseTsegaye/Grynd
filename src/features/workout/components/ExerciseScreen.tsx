@@ -42,7 +42,6 @@ interface Props {
   isUnilateral: boolean;
   setSide: 'left' | 'right';
   onChangeSide: (side: 'left' | 'right') => void;
-  isLogging: boolean;
   onLog: () => void;
 
   // Sets
@@ -109,7 +108,7 @@ export function ExerciseScreen({
   computedWeightKg, plates, plateList, onAddPlate, onRemovePlate, onClearPlates, onToggleUnit,
   toFailure, onToggleFailure, rir, onChangeRir, notes, onChangeNotes,
   isUnilateral, setSide, onChangeSide,
-  isLogging, onLog,
+  onLog,
   editingSetIndex, onEditSet, onCancelEdit, onDeleteSet,
   onFinish, onCancel, onOpenOverview, overviewDisabled,
   onSubstitute, substitutionLabel,
@@ -293,7 +292,6 @@ export function ExerciseScreen({
           setSide={setSide}
           onChangeSide={onChangeSide}
           isEditing={editingSetIndex !== null}
-          isLogging={isLogging}
           onLog={onLog}
           onCancelEdit={onCancelEdit}
         />

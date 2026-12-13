@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { Icon } from '../../../shared/components/Icon';
 import { textRoles } from '../../../shared/theme/typography';
 import { NumberPad, applyKey } from './NumberPad';
+import { useHaptics } from '../../../shared/hooks/useHaptics';
 import { formatWeight } from '../../../shared/lib/weight';
 import { RIR_OPTIONS, describeRir, formatRir, formatRirOption } from '../lib/effort';
 
@@ -44,7 +45,6 @@ interface Props {
   onChangeSide: (side: 'left' | 'right') => void;
 
   isEditing: boolean;
-  isLogging: boolean;
   onLog: () => void;
   onCancelEdit: () => void;
 }
@@ -83,13 +83,13 @@ export function LogPad({
   setSide,
   onChangeSide,
   isEditing,
-  isLogging,
   onLog,
   onCancelEdit,
 }: Props) {
   // Both modes start on weight so the pad below matches the field: the number
   // keypad for straight weight, the plate buttons for plate-loaded.
   const [active, setActive] = useState<Field>('weight');
+  const { selection } = useHaptics();
   const [panel, setPanel] = useState<Panel>('none');
 
   useEffect(() => {
@@ -97,15 +97,21 @@ export function LogPad({
     setPanel('none');
   }, [mode]);
 
+  const decimalAllowed = mode === 'straight' && active === 'weight';
+
   const handleKey = useCallback(
     (key: string) => {
-      if (mode === 'straight' && active === 'weight') {
-        onChangeWeight(applyKey(weightValue, key, { decimal: true, maxLen: 6 }));
-      } else {
-        onChangeReps(applyKey(repValue, key, { decimal: false, maxLen: 3 }));
-      }
+      const current = decimalAllowed ? weightValue : repValue;
+      const next = decimalAllowed
+        ? applyKey(weightValue, key, { decimal: true, maxLen: 6 })
+        : applyKey(repValue, key, { decimal: false, maxLen: 3 });
+      if (decimalAllowed) onChangeWeight(next);
+      else onChangeReps(next);
+      // Unchanged means rejected — a full field or a second decimal point.
+      // Backspace on an empty field is not worth a warning buzz.
+      return key === 'del' || next !== current;
     },
-    [mode, active, weightValue, repValue, onChangeWeight, onChangeReps],
+    [decimalAllowed, weightValue, repValue, onChangeWeight, onChangeReps],
   );
 
   const perSide = Object.entries(plates)
@@ -116,7 +122,7 @@ export function LogPad({
   const hasPlates = perSide.length > 0;
 
   const weightReady = mode === 'plates' ? hasPlates : parseFloat(weightValue) > 0;
-  const canLog = !isLogging && weightReady && parseInt(repValue, 10) > 0;
+  const canLog = weightReady && parseInt(repValue, 10) > 0;
 
   const weightText = mode === 'plates' ? formatWeight(computedWeightKg, weightUnit) : weightValue || '0';
 
@@ -175,7 +181,7 @@ export function LogPad({
             <TouchableOpacity
               key={side}
               className={`flex-1 h-9 rounded-lg items-center justify-center ${setSide === side ? 'bg-accent' : 'bg-surface-2'}`}
-              onPress={() => onChangeSide(side)}
+              onPress={() => { selection(); onChangeSide(side); }}
               accessibilityRole="button"
               accessibilityState={{ selected: setSide === side }}
               accessibilityLabel={`${side} side`}
@@ -244,7 +250,7 @@ export function LogPad({
           label="Failure"
           active={toFailure}
           danger
-          onPress={onToggleFailure}
+          onPress={() => { selection(); onToggleFailure(); }}
           accessibilityLabel={toFailure ? 'Remove to-failure flag' : 'Mark set to failure'}
         />
         <MetaChip
@@ -276,7 +282,7 @@ export function LogPad({
               Reps in reserve
             </Text>
             <TouchableOpacity
-              onPress={() => onChangeRir(undefined)}
+              onPress={() => { selection(); onChangeRir(undefined); }}
               accessibilityRole="button"
               accessibilityLabel="Clear reps in reserve"
               hitSlop={8}
@@ -293,7 +299,7 @@ export function LogPad({
                   key={option}
                   className={`flex-1 rounded-lg items-center justify-center ${selected ? 'bg-accent' : 'bg-surface-2'}`}
                   style={{ height: 40 }}
-                  onPress={() => onChangeRir(option)}
+                  onPress={() => { selection(); onChangeRir(option); }}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
                   accessibilityLabel={formatRir(option)}
@@ -374,7 +380,7 @@ export function LogPad({
         />
       ) : (
         <View className="mb-2">
-          <NumberPad onKey={handleKey} />
+          <NumberPad onKey={handleKey} disabledKeys={decimalAllowed ? [] : ['.']} />
         </View>
       )}
 
@@ -494,6 +500,7 @@ function PlatePad({
   onClearPlates: () => void;
   onToggleUnit: () => void;
 }) {
+  const { selection } = useHaptics();
   return (
     <>
       {perSide.length > 0 && (
@@ -502,7 +509,7 @@ function PlatePad({
             <TouchableOpacity
               key={p.weight}
               className="flex-row items-center gap-1 bg-surface-2 rounded-md px-2 py-1"
-              onPress={() => onRemovePlate(p.weight)}
+              onPress={() => { selection(); onRemovePlate(p.weight); }}
               accessibilityRole="button"
               accessibilityLabel={`Remove one ${p.weight} plate`}
               activeOpacity={0.6}
@@ -537,7 +544,7 @@ function PlatePad({
               key={weight}
               className={`bg-surface-0 rounded-lg items-center justify-center border-2 ${count > 0 ? 'border-accent' : 'border-transparent'}`}
               style={{ width: '31.5%', height: 48, flexGrow: 1 }}
-              onPress={() => onAddPlate(weight)}
+              onPress={() => { selection(); onAddPlate(weight); }}
               accessibilityRole="button"
               accessibilityLabel={`Add ${weight} ${weightUnit} plate per side`}
               activeOpacity={0.6}
