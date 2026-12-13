@@ -13,6 +13,7 @@ import { groupSessionsByPeriod } from '../../src/features/history/lib/groupSessi
 import { Icon } from '../../src/shared/components/Icon';
 import { Chip } from '../../src/shared/components/Chip';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
 import { EmptyState } from '../../src/shared/components/EmptyState';
 import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { showDialog } from '../../src/shared/lib/dialog';
@@ -21,6 +22,7 @@ import { textRoles } from '../../src/shared/theme/typography';
 import type { WorkoutSession } from '../../src/features/workout/types';
 
 export default function HistoryScreen() {
+  const tabInset = useTabBarInset();
   const router = useRouter();
   const { sessions, isLoaded, deleteSession } = useHistory();
   // Keyed by session id rather than a ref created inside renderItem —
@@ -129,7 +131,7 @@ export default function HistoryScreen() {
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 + tabInset }}
         showsVerticalScrollIndicator={false}
         // A pinned label would float over the cards it labels on a flat dark
         // surface and read as a rendering glitch.

@@ -13,6 +13,7 @@ import { Button } from '../../src/shared/components/Button';
 import { shadow } from '../../src/shared/theme/elevation';
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
 import { EmptyState } from '../../src/shared/components/EmptyState';
 import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { showDialog } from '../../src/shared/lib/dialog';
@@ -28,6 +29,7 @@ const FLOATING_CTA_HEIGHT = 56;
 const FLOATING_CTA_GAP = 12;
 
 export default function SplitsScreen() {
+  const tabInset = useTabBarInset();
   const router = useRouter();
   const { splits, isLoaded } = useSplitsList();
   const { getExercisesForSplit, reorderSplits, deleteSplit } = useSplitsStore();
@@ -108,7 +110,7 @@ export default function SplitsScreen() {
     [confirmDeleteSplit],
   );
 
-  const ctaBottomOffset = FLOATING_CTA_GAP;
+  const ctaBottomOffset = FLOATING_CTA_GAP + tabInset;
   const listBottomPadding = ctaBottomOffset + FLOATING_CTA_HEIGHT + 16;
 
   const createSheet = (

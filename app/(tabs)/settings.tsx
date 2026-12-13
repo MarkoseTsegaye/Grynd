@@ -21,6 +21,7 @@ import {
 } from '../../src/shared/lib/restDuration';
 import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
 import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { Button } from '../../src/shared/components/Button';
 import { Chip } from '../../src/shared/components/Chip';
@@ -81,6 +82,7 @@ function getCycleSummary(cycle: WorkoutCycle | null, splits: Split[]): string {
 }
 
 export default function SettingsScreen() {
+  const tabInset = useTabBarInset();
   const router = useRouter();
   const { cycle, isLoaded: cycleLoaded, loadCycle, resetCyclePosition } = useCycleStore();
   const { splits, isLoaded: splitsLoaded, loadData } = useSplitsStore();
@@ -221,7 +223,11 @@ export default function SettingsScreen() {
     <View className="flex-1 bg-surface-0">
       <ScreenHeader title="Settings" />
 
-      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: tabInset }}
+      >
         <View className="px-5 mb-8">
           <Text className={`text-text-secondary ${textRoles.sectionLabel} mb-3`}>
             Account

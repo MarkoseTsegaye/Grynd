@@ -29,6 +29,7 @@ import { Button } from '../../src/shared/components/Button';
 import { Icon } from '../../src/shared/components/Icon';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
 import { dateKeyToday, formatDisplayDate } from '../../src/shared/lib/date';
 import { kgToLbs } from '../../src/shared/lib/weight';
 import { textRoles } from '../../src/shared/theme/typography';
@@ -42,6 +43,7 @@ import { textRoles } from '../../src/shared/theme/typography';
  * then the lifts that are actually moving.
  */
 export default function TrendsScreen() {
+  const tabInset = useTabBarInset();
   const router = useRouter();
   const weightState = useWeightChartData();
   const upsertEntry = useWeightStore((s) => s.upsertEntry);
@@ -96,7 +98,7 @@ export default function TrendsScreen() {
 
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 + tabInset }}
         showsVerticalScrollIndicator={false}
       >
         {/* Body weight */}

@@ -1,10 +1,12 @@
 import React from 'react';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
+import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router';
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Icon } from '../../src/shared/components/Icon';
 import { colors } from '../../src/shared/theme/colors';
 import { typography } from '../../src/shared/theme/typography';
+import { TAB_BAR_FLOATS } from '../../src/shared/hooks/useTabBarInset';
 
 // React Navigation's BottomTabBar reserves `paddingBottom: insets.bottom`
 // (~34 px on iOS) inside the tab bar for the safe-area/home-indicator area
@@ -53,11 +55,29 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors['surface-1'],
-          borderTopColor: colors['surface-2'],
-          ...(compactBottomInset ? { paddingBottom: TAB_BAR_BOTTOM_CLEARANCE } : null),
-        },
+        // iOS: translucent, blurred and floating, as iOS's own tab bars are —
+        // tab screens pad their scroll content by useTabBarInset() so the last
+        // row clears it. Web and Android keep the opaque bar unchanged.
+        tabBarStyle: TAB_BAR_FLOATS
+          ? {
+              position: 'absolute',
+              backgroundColor: 'transparent',
+              borderTopColor: colors['surface-2'],
+            }
+          : {
+              backgroundColor: colors['surface-1'],
+              borderTopColor: colors['surface-2'],
+              ...(compactBottomInset ? { paddingBottom: TAB_BAR_BOTTOM_CLEARANCE } : null),
+            },
+        tabBarBackground: TAB_BAR_FLOATS
+          ? () => (
+              <BlurView
+                tint="systemChromeMaterialDark"
+                intensity={100}
+                style={StyleSheet.absoluteFill}
+              />
+            )
+          : undefined,
         tabBarItemStyle: compactBottomInset ? { justifyContent: 'flex-end' } : undefined,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors['text-secondary'],
@@ -75,10 +95,10 @@ export default function TabsLayout() {
           title: 'Home',
           tabBarLabel: 'Home',
           tabBarIcon: ({ focused }) => (
-            <MaterialCommunityIcons
+            <Icon
               name={focused ? 'home' : 'home-outline'}
               size={24}
-              color={focused ? colors.accent : colors['text-secondary']}
+              color={focused ? 'accent' : 'text-secondary'}
             />
           ),
         }}
@@ -89,10 +109,10 @@ export default function TabsLayout() {
           title: 'Splits',
           tabBarLabel: 'Splits',
           tabBarIcon: ({ focused }) => (
-            <MaterialCommunityIcons
+            <Icon
               name={focused ? 'format-list-checks' : 'format-list-bulleted'}
               size={24}
-              color={focused ? colors.accent : colors['text-secondary']}
+              color={focused ? 'accent' : 'text-secondary'}
             />
           ),
         }}
@@ -105,10 +125,10 @@ export default function TabsLayout() {
           // trending-up has no outlined variant in MDI; the accent color
           // swap on focus is enough to signal state.
           tabBarIcon: ({ focused }) => (
-            <MaterialCommunityIcons
-              name="trending-up"
+            <Icon
+              name={'trending-up'}
               size={24}
-              color={focused ? colors.accent : colors['text-secondary']}
+              color={focused ? 'accent' : 'text-secondary'}
             />
           ),
         }}
@@ -119,10 +139,10 @@ export default function TabsLayout() {
           title: 'History',
           tabBarLabel: 'History',
           tabBarIcon: ({ focused }) => (
-            <MaterialCommunityIcons
+            <Icon
               name={focused ? 'calendar-month' : 'calendar-month-outline'}
               size={24}
-              color={focused ? colors.accent : colors['text-secondary']}
+              color={focused ? 'accent' : 'text-secondary'}
             />
           ),
         }}
@@ -133,10 +153,10 @@ export default function TabsLayout() {
           title: 'Settings',
           tabBarLabel: 'Settings',
           tabBarIcon: ({ focused }) => (
-            <MaterialCommunityIcons
+            <Icon
               name={focused ? 'cog' : 'cog-outline'}
               size={24}
-              color={focused ? colors.accent : colors['text-secondary']}
+              color={focused ? 'accent' : 'text-secondary'}
             />
           ),
         }}
