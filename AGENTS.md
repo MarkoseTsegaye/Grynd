@@ -71,7 +71,9 @@ label, muted fill) for a screen's main action, `ghost` for neutral siblings,
 `tertiary` for asides.
 
 **Tap targets:** 44 pt minimum (`layout.minTapTarget`, `h-tap`, `min-h-tap`).
-`Chip` is a documented exception at 40.
+`Chip` is a documented exception at 40. Grow the real box (`min-w-tap`,
+`min-h-tap`, padding) rather than adding `hitSlop` — the PWA is a primary
+target and `hitSlop` there is unverified.
 
 ## Shared primitives
 
@@ -82,6 +84,12 @@ and the toast host (`ToastHost`, mounted once in `app/_layout.tsx`).
 
 `Button`, `Chip` and the number pad already scale on press and fire haptics —
 do not add either at the call site.
+
+**Icons:** `Icon` takes a Material Community name and draws the mapped SF Symbol
+on iOS (`expo-symbols`), Material elsewhere. Its `ICONS` table is the allow-list:
+an unmapped name is a type error, and the `SFSymbol` type rejects a misspelled
+symbol. It does not check which iOS version a symbol needs — the fallback covers
+that at runtime. Add a row to `ICONS` to use a new icon.
 
 ## Patterns
 
@@ -105,7 +113,28 @@ do not add either at the call site.
   There is no `medium`; use `impact`.
 - **List animation:** key rows by something stable — not the index — or a removal
   remounts every row after it and replays their entrances. See `stableSetKeys`.
+- **Bottom insets:** on iOS the tab bar floats (blurred, `TAB_BAR_FLOATS`), so a
+  tab screen's scroll content adds `useTabBarInset()` to its bottom padding.
+  Pushed screens use `useScrollBottomInset()` (home indicator + `layout.scrollBottom`)
+  — never a hardcoded `paddingBottom: 32`, which sits under the 34 pt indicator.
 - **IDs:** `src/shared/lib/id.ts` for UUID generation.
+
+## App config, assets and builds
+
+- `app.config.ts` is the only app config — there is no `app.json`. Bundle ID and
+  package are `com.mtsegaye.grynd`. Keep the `workout-logger` scheme: Supabase
+  email links redirect to `workout-logger://auth-callback`.
+- Icons and the splash mark are generated: edit `design/assets/mark.png` or
+  `scripts/generate-icons.sh` and re-run it (ImageMagick). Do not hand-edit the
+  PNGs in `assets/` or `public/`.
+- Launch: `expo-splash-screen` holds the native splash until fonts load; the
+  font gate in `app/_layout.tsx` renders `LaunchMark`, which matches it.
+- EAS: `eas.json` has `preview` and `production` profiles. `EXPO_PUBLIC_SUPABASE_URL`
+  and `EXPO_PUBLIC_SUPABASE_ANON_KEY` must exist as EAS environment variables;
+  local or Vercel env does not reach a cloud build, and without them sync is off.
+- Before removing a dependency, bundle every platform (`npx expo export -p ios
+  -p android` and `npm run build:web`). The quality gates do not bundle, and a
+  library can need a package as a peer (`@shopify/flash-list` via the date picker).
 
 ## Anti-patterns
 
