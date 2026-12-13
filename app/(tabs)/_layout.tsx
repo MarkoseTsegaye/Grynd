@@ -35,7 +35,14 @@ import { typography } from '../../src/shared/theme/typography';
 // indicator) instead eats into the default 49 px bar and squeezes the labels to
 // ~3 px — so it is gated on insets.bottom rather than on web alone.
 const isWeb = Platform.OS === 'web';
-const TAB_LABEL_FONT_SIZE = 11;
+// Labels were clipped ("Settinas", "Historv"). Measured on web: each tab item
+// is 48 px with 5 px padding top and bottom, the icon block takes 28 of the
+// remaining 38, and flex shrank the label into the last 10 px — under its 14 px
+// line, with overflow hidden. `flexShrink: 0` lets it keep its full line height,
+// spilling 4 px into the item's bottom padding, which leaves the bar height and
+// the PWA inset handling below untouched.
+const TAB_LABEL_FONT_SIZE = typography.sizes['3xs'];
+const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
 const TAB_BAR_BOTTOM_CLEARANCE = 10;
 
 export default function TabsLayout() {
@@ -57,6 +64,8 @@ export default function TabsLayout() {
         tabBarLabelStyle: {
           fontFamily: typography.fonts.sansMedium,
           fontSize: TAB_LABEL_FONT_SIZE,
+          lineHeight: TAB_LABEL_LINE_HEIGHT,
+          flexShrink: 0,
         },
       }}
     >
