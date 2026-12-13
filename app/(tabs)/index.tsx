@@ -18,6 +18,7 @@ import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
+import { layout } from '../../src/shared/theme/spacing';
 import { EmptyState } from '../../src/shared/components/EmptyState';
 import { SkeletonList } from '../../src/shared/components/Skeleton';
 import { useAuth } from '../../src/features/auth';
@@ -169,7 +170,13 @@ export default function HomeScreen() {
         right={!isUnconfigured ? <SyncStatusDot size={9} /> : undefined}
       />
 
-      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+      {/* The tab bar clears the home indicator; this clears the floating
+          active-workout banner, which sits over the bottom of the list. */}
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: layout.scrollBottom * 2 }}
+      >
         {shouldShowSignInPrompt && (
           <View className="mx-5 mb-4">
             <SignInPromptCard

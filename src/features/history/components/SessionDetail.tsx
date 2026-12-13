@@ -11,12 +11,14 @@ import { SetLegend } from './SetLegend';
 import { SetRow } from './SetRow';
 import { SessionSummaryStrip } from './SessionSummaryStrip';
 import type { WorkoutSession } from '../../workout/types';
+import { useScrollBottomInset } from '../../../shared/hooks/useScrollBottomInset';
 
 interface Props {
   session: WorkoutSession;
 }
 
 export function SessionDetail({ session }: Props) {
+  const scrollBottom = useScrollBottomInset();
   const { weightUnit, isLoaded: prefsLoaded, loadPrefs } = usePrefsStore();
   const { sessions } = useHistoryStore();
 
@@ -112,7 +114,8 @@ export function SessionDetail({ session }: Props) {
       </TouchableOpacity>
       {legendOpen && <SetLegend />}
 
-      <View className="h-8" />
+      {/* Clears the home indicator; a fixed h-8 (32 pt) sat under the 34 pt inset. */}
+      <View style={{ height: scrollBottom }} />
     </ScrollView>
   );
 }

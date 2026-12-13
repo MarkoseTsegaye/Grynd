@@ -22,6 +22,7 @@ import { Chip } from '../../src/shared/components/Chip';
 import { Icon } from '../../src/shared/components/Icon';
 import { dateKeyToday, formatDisplayDate, parseDateKey } from '../../src/shared/lib/date';
 import { textRoles } from '../../src/shared/theme/typography';
+import { useScrollBottomInset } from '../../src/shared/hooks/useScrollBottomInset';
 
 /** Recent shows a week at a glance; the rest is one tap away. */
 const RECENT_COLLAPSED = 7;
@@ -33,6 +34,7 @@ const RECENT_COLLAPSED = 7;
  * tapping "3m" appeared to do nothing.
  */
 export default function BodyWeightScreen() {
+  const scrollBottom = useScrollBottomInset();
   const state = useWeightChartData();
   const upsertEntry = useWeightStore((s) => s.upsertEntry);
   const deleteEntry = useWeightStore((s) => s.deleteEntry);
@@ -107,7 +109,7 @@ export default function BodyWeightScreen() {
     <View className="flex-1 bg-surface-0">
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: scrollBottom }}
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row justify-end mb-4">
