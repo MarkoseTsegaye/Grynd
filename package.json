@@ -8,7 +8,7 @@
     "start:prod": "cross-env APP_ENV=production npx expo start",
     "android": "cross-env APP_ENV=development npx expo run:android",
     "ios": "cross-env APP_ENV=development npx expo run:ios",
-    "build:prod": "cross-env APP_ENV=production eas build --profile production",
+    "build:prod": "eas build --profile production",
     "build:web": "cross-env APP_ENV=production npx expo export -p web",
     "vercel-build": "cross-env APP_ENV=production npx expo export -p web",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "orchestrate": "node tools/orchestrator/orchestrate.mjs",
-    "orchestrate:drain": "node tools/orchestrator/drain.mjs"
+    "orchestrate:drain": "node tools/orchestrator/drain.mjs",
+    "build:preview": "eas build --profile preview"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
