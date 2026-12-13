@@ -5,6 +5,8 @@ import { useWorkoutStore } from '../store/workoutStore';
 import { usePrefsStore } from '../../../shared/store/prefsStore';
 import { showToast } from '../../../shared/store/toastStore';
 import { useHaptics } from '../../../shared/hooks/useHaptics';
+import { useHistoryStore } from '../../history';
+import { isSetPersonalBest } from '../lib/livePersonalBest';
 import { useRestTimer } from './useRestTimer';
 import {
   getPreviousPerformance,
@@ -63,7 +65,7 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   } = useWorkoutStore();
   const { weightUnit, defaultRestSeconds, loadPrefs, isLoaded: prefsLoaded, setWeightUnit } =
     usePrefsStore();
-  const { impact, light } = useHaptics();
+  const { impact, light, heavy, success, selection } = useHaptics();
   const {
     start: startRestTimer,
     reset: resetRestTimer,
@@ -75,7 +77,7 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
     remainingMs: restTimerRemainingMs,
     progress: restTimerProgress,
     isVisible: restTimerVisible,
-  } = useRestTimer(light);
+  } = useRestTimer(success);
 
   const [overviewSheetVisible, setOverviewSheetVisible] = useState(false);
   const [substituteSheetVisible, setSubstituteSheetVisible] = useState(false);
@@ -384,7 +386,24 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
             currentExercise.unilateral ? setSide : undefined,
           );
 
-    impact();
+    // A PR is the one moment in a session worth interrupting for, and until
+    // now it was only noticed after the workout ended, in the summary. A
+    // normal set stays a crisp Medium; a best-ever set gets Heavy and says so.
+    const isPr =
+      editingIndex === null &&
+      isSetPersonalBest(
+        plannedIdOf(currentExercise),
+        { weightKg: computedWeightKg, reps },
+        useHistoryStore.getState().sessions,
+        session?.id,
+      );
+
+    if (isPr) {
+      heavy();
+      showToast(`New best on ${currentExercise.exerciseName}`, { tone: 'success' });
+    } else {
+      impact();
+    }
 
     // Keep the weight (or plate load) so back-to-back sets stay fast, but
     // never carry this set's reps or metadata onto the next one. Saving an
@@ -457,10 +476,11 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   }, [finishWorkout, resetRestTimer]);
 
   const toggleWeightMode = useCallback(() => {
+    selection();
     setWeightMode((m) => (m === 'straight' ? 'plates' : 'straight'));
     setWeightInput('');
     setPlates({});
-  }, []);
+  }, [selection]);
 
   const addPlate = useCallback((weight: number) => {
     setPlates((prev) => ({ ...prev, [weight]: (prev[weight] ?? 0) + 1 }));
@@ -479,11 +499,12 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   }, []);
 
   const toggleUnit = useCallback(() => {
+    selection();
     const next = weightUnit === 'kg' ? 'lbs' : 'kg';
     setWeightUnit(next);
     setWeightInput('');
     setPlates({});
-  }, [weightUnit, setWeightUnit]);
+  }, [selection, weightUnit, setWeightUnit]);
 
   const substitutionLabel = currentExercise?.substitutedForExerciseName
     ? `Substitute for ${currentExercise.substitutedForExerciseName}`

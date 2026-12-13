@@ -3,6 +3,7 @@ import { TouchableOpacity, Text, ActivityIndicator } from 'react-native';
 import { Icon, type IconName } from './Icon';
 import { colors } from '../theme/colors';
 import { textRoles } from '../theme/typography';
+import { useHaptics } from '../hooks/useHaptics';
 
 /**
  * Button weights.
@@ -28,6 +29,12 @@ interface Props {
   loading?: boolean;
   disabled?: boolean;
   accessibilityLabel?: string;
+  /**
+   * Tap feedback. Defaults to `light` — or `warning` on `danger`, since the
+   * press itself is the thing worth hesitating over. Pass `none` where the
+   * handler fires its own, so a tap does not buzz twice.
+   */
+  haptic?: 'light' | 'impact' | 'warning' | 'none';
 }
 
 // `sm` was h-9 (36 pt), under Apple's 44 pt minimum — which matters more here
@@ -58,17 +65,25 @@ export function Button({
   loading,
   disabled,
   accessibilityLabel,
+  haptic,
 }: Props) {
   const v = VARIANTS[variant];
   const s = SIZES[size];
   const isBlocked = disabled || loading;
+  const haptics = useHaptics();
+
+  const feedback = haptic ?? (variant === 'danger' ? 'warning' : 'light');
+  const handlePress = () => {
+    if (feedback !== 'none') haptics[feedback]();
+    onPress();
+  };
 
   return (
     <TouchableOpacity
       className={`flex-row items-center justify-center gap-2 rounded-control ${s.frame} ${v.frame} ${
         isBlocked ? 'opacity-40' : ''
       }`}
-      onPress={onPress}
+      onPress={handlePress}
       disabled={isBlocked}
       accessibilityRole="button"
       accessibilityState={{ disabled: !!isBlocked, busy: !!loading }}
