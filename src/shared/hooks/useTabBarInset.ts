@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useBottomTabBarHeight } from 'expo-router/tabs';
 
 /**
  * On iOS the tab bar is translucent and floats over the screen (see

@@ -76,10 +76,11 @@ const config: ExpoConfig = {
         backgroundColor: SURFACE_0,
       },
     ],
-    // expo-font and expo-sharing ship config plugins from SDK 55; `expo install`
-    // asks for them but cannot write to a dynamic config.
+    // Config plugins that `expo install` asks for but cannot write into a dynamic
+    // config: expo-font and expo-sharing from SDK 55, expo-status-bar from SDK 56.
     'expo-font',
     'expo-sharing',
+    'expo-status-bar',
   ],
 };
 
