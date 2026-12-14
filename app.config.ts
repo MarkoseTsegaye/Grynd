@@ -32,7 +32,6 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   userInterfaceStyle: 'dark',
   backgroundColor: SURFACE_0,
-  newArchEnabled: true,
   icon: './assets/icon.png',
   assetBundlePatterns: ['**/*'],
   ios: {
@@ -51,7 +50,6 @@ const config: ExpoConfig = {
       foregroundImage: './assets/adaptive-icon.png',
       backgroundColor: SURFACE_0,
     },
-    edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     softwareKeyboardLayoutMode: 'resize',
   },
@@ -78,6 +76,11 @@ const config: ExpoConfig = {
         backgroundColor: SURFACE_0,
       },
     ],
+    // Config plugins that `expo install` asks for but cannot write into a dynamic
+    // config: expo-font and expo-sharing from SDK 55, expo-status-bar from SDK 56.
+    'expo-font',
+    'expo-sharing',
+    'expo-status-bar',
   ],
 };
 

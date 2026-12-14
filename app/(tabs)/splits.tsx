@@ -3,7 +3,9 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist';
-import { Swipeable } from 'react-native-gesture-handler';
+import Swipeable, {
+  type SwipeableMethods,
+} from 'react-native-gesture-handler/ReanimatedSwipeable';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import * as Haptics from 'expo-haptics';
 import { useSplitsList, SplitCard } from '../../src/features/splits';
@@ -46,7 +48,7 @@ export default function SplitsScreen() {
 
   // Same registry as History: a ref created inside renderItem is a new object
   // every render, so "close the previously open row" compares against stale refs.
-  const swipeableRefs = useRef(new Map<string, Swipeable>());
+  const swipeableRefs = useRef(new Map<string, SwipeableMethods>());
   const currentOpenId = useRef<string | null>(null);
 
   // The hint retires itself once either gesture has been used.
@@ -210,7 +212,7 @@ export default function SplitsScreen() {
             <Text className={`text-text-secondary ${textRoles.caption} text-center pt-1`}>
               Swipe left to delete · hold the handle to reorder
             </Text>
-          ) : null
+          ) : undefined
         }
       />
 

@@ -2,7 +2,9 @@ import React, { useRef, useCallback, useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { SectionList } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Swipeable } from 'react-native-gesture-handler';
+import Swipeable, {
+  type SwipeableMethods,
+} from 'react-native-gesture-handler/ReanimatedSwipeable';
 import * as Haptics from 'expo-haptics';
 import { useHistory, SessionCard } from '../../src/features/history';
 import {
@@ -29,7 +31,7 @@ export default function HistoryScreen() {
   // that produced a fresh ref object on every render, so the
   // "close the previously open row" check compared against stale refs
   // and only worked by accident.
-  const swipeableRefs = useRef(new Map<string, Swipeable>());
+  const swipeableRefs = useRef(new Map<string, SwipeableMethods>());
   const currentOpenId = useRef<string | null>(null);
   const [splitFilter, setSplitFilter] = useState<string | null>(null);
 
@@ -123,7 +125,7 @@ export default function HistoryScreen() {
           />
         ))}
       </ScrollView>
-    ) : null;
+    ) : undefined;
 
   return (
     <View className="flex-1 bg-surface-0">
