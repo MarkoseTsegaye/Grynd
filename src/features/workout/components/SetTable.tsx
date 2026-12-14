@@ -192,11 +192,14 @@ function LoggedRow({
           </View>
         </TouchableOpacity>
 
+        {/* Was a 15 pt icon with hitSlop 8 — 31 pt, for a destructive action.
+            The real box is now 44 pt; hitSlop is not relied on because its
+            web support is not something the PWA can count on. */}
         <TouchableOpacity
           onPress={onDelete}
           accessibilityRole="button"
           accessibilityLabel={`Delete set ${setNumber}`}
-          hitSlop={8}
+          className="min-w-tap min-h-tap items-center justify-center"
           activeOpacity={0.6}
         >
           <Icon name="close-circle" size={15} color="text-secondary" />

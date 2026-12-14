@@ -8,8 +8,10 @@ import { CHART_METRIC_OPTIONS } from '../../../src/features/progress/lib/chartMe
 import { Icon } from '../../../src/shared/components/Icon';
 import { Chip } from '../../../src/shared/components/Chip';
 import { textRoles } from '../../../src/shared/theme/typography';
+import { useScrollBottomInset } from '../../../src/shared/hooks/useScrollBottomInset';
 
 export default function ExerciseProgressScreen() {
+  const scrollBottom = useScrollBottomInset();
   const {
     isLoaded,
     exercise,
@@ -44,7 +46,7 @@ export default function ExerciseProgressScreen() {
   return (
     <ScrollView
       className="flex-1 bg-surface-0"
-      contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 }}
+      contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: scrollBottom }}
     >
       <Text className={`text-text-primary ${textRoles.listTitle} mb-1`}>{exercise.name}</Text>
       <Text className={`text-text-secondary ${textRoles.bodySmall} mb-5`}>

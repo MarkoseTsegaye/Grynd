@@ -21,8 +21,10 @@ import { getMetricValue } from '../../src/features/progress/lib/chartMetric';
 import { usePrefsStore } from '../../src/shared/store/prefsStore';
 import type { Exercise } from '../../src/features/splits/types';
 import { textRoles } from '../../src/shared/theme/typography';
+import { useScrollBottomInset } from '../../src/shared/hooks/useScrollBottomInset';
 
 export default function ManageSplitScreen() {
+  const scrollBottom = useScrollBottomInset();
   const { splitId } = useLocalSearchParams<{ splitId: string }>();
   const router = useRouter();
   const { reorderExercises, isLoaded, splits, renameSplit } = useSplitsStore();
@@ -423,7 +425,7 @@ export default function ManageSplitScreen() {
           renderItem={renderItem}
           onDragEnd={({ data }) => reorderExercises(splitId, data.map((e) => e.id))}
           ListHeaderComponent={<View className="pt-4">{header}</View>}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: scrollBottom }}
         />
       )}
 

@@ -7,8 +7,10 @@ import {
 } from '../../src/features/progress';
 import { Icon } from '../../src/shared/components/Icon';
 import { textRoles } from '../../src/shared/theme/typography';
+import { useScrollBottomInset } from '../../src/shared/hooks/useScrollBottomInset';
 
 export default function VolumeProgressScreen() {
+  const scrollBottom = useScrollBottomInset();
   const chartData = useProgressChartData();
 
   if (chartData.status === 'loading') {
@@ -36,7 +38,7 @@ export default function VolumeProgressScreen() {
   return (
     <ScrollView
       className="flex-1 bg-surface-0"
-      contentContainerStyle={{ padding: 20, paddingBottom: 32 }}
+      contentContainerStyle={{ padding: 20, paddingBottom: scrollBottom }}
     >
       <ProgressSummary trend={trend} latestPoint={latestPoint} />
       <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-3`}>

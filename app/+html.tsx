@@ -59,6 +59,9 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-title" content="Grynd" />
         <meta name="theme-color" content={backgroundColor} />
         <link rel="manifest" href="/manifest.json" />
+        {/* iOS reads this, not the manifest, for the home-screen icon. Full
+            bleed and opaque: iOS applies its own corner mask. */}
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: rootStyles }} />
       </head>

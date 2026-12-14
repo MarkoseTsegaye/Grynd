@@ -6,6 +6,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { duration } from '../../../shared/theme/motion';
+import { layout } from '../../../shared/theme/spacing';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Icon } from '../../../shared/components/Icon';
 import { textRoles } from '../../../shared/theme/typography';
@@ -83,7 +84,9 @@ export function RestTimerBar({
   return (
     <View
       className={`flex-row items-center rounded-lg overflow-hidden mb-2 ${isComplete ? 'bg-accent/15 border border-accent/40' : 'bg-surface-1'}`}
-      style={{ height: 40 }}
+      // 44, not 40: the bar's own height is the tap height for +15s and
+      // dismiss, both of which were well under the 44 pt minimum.
+      style={{ height: layout.minTapTarget }}
     >
       {/* Countdown as a draining fill */}
       {!isComplete && <DrainingFill progress={progress} running={isRunning} />}
@@ -108,25 +111,26 @@ export function RestTimerBar({
       </TouchableOpacity>
 
       {!isComplete && (
+        // The pill keeps its size; the touchable around it spans the full bar
+        // height, so the target is 44 pt tall instead of ~26.
         <TouchableOpacity
-          className="bg-surface-2 rounded-md px-2 py-1 mr-1.5"
+          className="h-full justify-center px-1.5"
           onPress={onAdjustPlus}
           accessibilityRole="button"
           accessibilityLabel="Add 15 seconds to rest"
           activeOpacity={0.7}
         >
-          <Text className={`text-text-secondary ${textRoles.caption}`} style={{ fontSize: 12 }}>
-            +15s
-          </Text>
+          <View className="bg-surface-2 rounded-control px-2.5 py-1">
+            <Text className={`text-text-secondary ${textRoles.captionTight}`}>+15s</Text>
+          </View>
         </TouchableOpacity>
       )}
 
       <TouchableOpacity
-        className="h-full justify-center pr-3 pl-1"
+        className="h-full min-w-tap items-center justify-center"
         onPress={onDismiss}
         accessibilityRole="button"
         accessibilityLabel="Dismiss rest timer"
-        hitSlop={8}
         activeOpacity={0.7}
       >
         <Icon name="close" size={16} color={isComplete ? 'accent' : 'text-secondary'} />

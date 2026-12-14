@@ -16,7 +16,7 @@ import {
   JetBrainsMono_400Regular,
   JetBrainsMono_700Bold,
 } from '@expo-google-fonts/jetbrains-mono';
-import { AppState, View } from 'react-native';
+import { AppState } from 'react-native';
 import { usePrefsStore } from '../src/shared/store/prefsStore';
 import { useResumeWorkoutPrompt } from '../src/features/workout';
 import { useAuthStore } from '../src/features/auth';
@@ -25,6 +25,14 @@ import { DevBadge } from '../src/shared/components/DevBadge';
 import { SyncErrorBanner } from '../src/shared/components/SyncErrorBanner';
 import { ActiveWorkoutBanner } from '../src/features/workout/components/ActiveWorkoutBanner';
 import { ToastHost } from '../src/shared/components/Toast';
+import { LaunchMark } from '../src/shared/components/LaunchMark';
+import * as SplashScreen from 'expo-splash-screen';
+
+// Hold the native splash until fonts load, instead of letting it drop the
+// moment JS mounts onto a blank screen. Module scope, so it runs before the
+// first render. Rejects only where there is no native splash (web).
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+SplashScreen.setOptions({ duration: 250, fade: true });
 
 const stackHeader = {
   headerShown: true,
@@ -70,8 +78,16 @@ export default function RootLayout() {
     return () => sub.remove();
   }, [bootstrapAuth]);
 
+  // Release the native splash once the UI can draw in its real fonts. Both
+  // calls reject only when there is no native splash to control (web), where
+  // there is nothing to recover and nothing to tell the user — the LaunchMark
+  // below is already on screen.
+  useEffect(() => {
+    if (fontsLoaded) SplashScreen.hideAsync().catch(() => undefined);
+  }, [fontsLoaded]);
+
   if (!fontsLoaded) {
-    return <View className="flex-1 bg-surface-0" />;
+    return <LaunchMark />;
   }
 
   return (

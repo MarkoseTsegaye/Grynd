@@ -135,7 +135,9 @@ export default function CycleScreen() {
 
           <TouchableOpacity
             onPress={() => canDelete && removeDay(item.id)}
-            className={`ml-2 ${!canDelete ? 'opacity-30' : ''}`}
+            // Was 16x16 with zero padding — the smallest target in the app, on
+            // a destructive action, 8 pt from "Start here".
+            className={`min-w-tap min-h-tap items-center justify-center ${!canDelete ? 'opacity-30' : ''}`}
             disabled={!canDelete}
             accessibilityLabel="Remove day"
             activeOpacity={0.7}
