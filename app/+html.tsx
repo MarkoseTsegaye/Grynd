@@ -1,6 +1,6 @@
 import React, { type PropsWithChildren } from 'react';
 import { colors } from '../src/shared/theme/colors';
-import { ScrollViewStyleReset } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 
 /**
  * Root HTML shell for the static web export. Overrides the default Expo Router
@@ -44,8 +44,14 @@ const rootStyles = [
 ].join('');
 
 export default function Root({ children }: PropsWithChildren) {
+  // From SDK 56, Expo Router streams the bundle <script> tags and head metadata
+  // through this context instead of string-injecting them after render. A custom
+  // root must render headNodes in <head> and bodyNodes in <body> itself, or the
+  // page ships with no scripts and never hydrates.
+  const { htmlAttributes, headNodes, bodyAttributes, bodyNodes } =
+    useServerDocumentContext();
   return (
-    <html lang="en">
+    <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -64,8 +70,12 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: rootStyles }} />
+        {headNodes}
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>
+        {children}
+        {bodyNodes}
+      </body>
     </html>
   );
 }

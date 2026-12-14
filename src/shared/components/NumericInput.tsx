@@ -53,7 +53,7 @@ interface NumericInputProps {
   integerOnly?: boolean;
 }
 
-export const NumericInput = React.forwardRef<TextInput, NumericInputProps>(
+export const NumericInput = React.forwardRef<React.ComponentRef<typeof TextInput>, NumericInputProps>(
   (
     {
       value,

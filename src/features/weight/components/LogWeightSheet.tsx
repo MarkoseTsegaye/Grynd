@@ -63,7 +63,7 @@ function parseWeight(input: string, unit: WeightUnit): number | null {
 
 export function LogWeightSheet({ sheetRef, entry, onDismiss, onSubmit, onDelete }: Props) {
   const weightUnit = usePrefsStore((s) => s.weightUnit);
-  const weightRef = useRef<TextInput>(null);
+  const weightRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [date, setDate] = useState<Date>(() => new Date());
   const [weightInput, setWeightInput] = useState('');
   const [datePickerOpen, setDatePickerOpen] = useState(false);

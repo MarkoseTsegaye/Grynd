@@ -33,7 +33,7 @@ const STATE_STYLES = {
  * rendered — a 14-day cycle scrolls instead of being windowed down to 8.
  */
 export function CycleStrip({ days, totalDays, onPickDay }: Props) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   // Position on first layout only. Re-scrolling on every render would yank
   // the strip back while the user is looking at another part of the cycle.

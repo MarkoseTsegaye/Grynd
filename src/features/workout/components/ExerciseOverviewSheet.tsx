@@ -199,7 +199,7 @@ export function ExerciseOverviewSheet({
                 <Icon name="plus" size={18} color="accent" />
                 <Text className={`text-accent ${textRoles.bodySmall}`}>Add exercise</Text>
               </TouchableOpacity>
-            ) : null
+            ) : undefined
           }
         />
       </View>

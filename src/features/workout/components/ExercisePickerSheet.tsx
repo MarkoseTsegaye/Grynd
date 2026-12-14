@@ -198,7 +198,7 @@ export function ExercisePickerSheet({
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingBottom: 20 }}
           ListEmptyComponent={
-            trimmed.length > 0 ? null : (
+            trimmed.length > 0 ? undefined : (
               <Text
                 className={`text-text-secondary ${textRoles.bodySmall} text-center mt-6`}
                 style={webText(typography.fonts.sans, typography.sizes.sm, colors['text-secondary'])}
