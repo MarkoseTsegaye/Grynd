@@ -1,0 +1,2166 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-24T00:43:17.586Z",
+  "app": "grynd",
+  "data": {
+    "splits": [
+      {
+        "id": "split-push",
+        "name": "Push Day",
+        "exerciseIds": [
+          "ex-bench",
+          "ex-ohp",
+          "ex-incline-db",
+          "ex-lateral",
+          "ex-pushdown"
+        ],
+        "createdAt": 1794184997586,
+        "updatedAt": 1794184997586,
+        "deletedAt": null
+      },
+      {
+        "id": "split-pull",
+        "name": "Pull Day",
+        "exerciseIds": [
+          "ex-pulldown",
+          "ex-row",
+          "ex-cable-row",
+          "ex-face-pull",
+          "ex-curl"
+        ],
+        "createdAt": 1794271397586,
+        "updatedAt": 1794271397586,
+        "deletedAt": null
+      },
+      {
+        "id": "split-legs",
+        "name": "Leg Day",
+        "exerciseIds": [
+          "ex-squat",
+          "ex-rdl",
+          "ex-leg-press",
+          "ex-leg-curl",
+          "ex-calf"
+        ],
+        "createdAt": 1794357797586,
+        "updatedAt": 1794357797586,
+        "deletedAt": null
+      },
+      {
+        "id": "split-upper",
+        "name": "Upper Body",
+        "exerciseIds": [
+          "ex-bench",
+          "ex-row",
+          "ex-ohp",
+          "ex-pulldown",
+          "ex-curl"
+        ],
+        "createdAt": 1794444197586,
+        "updatedAt": 1794444197586,
+        "deletedAt": null
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex-bench",
+        "name": "Barbell Bench Press",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-incline-db",
+        "name": "Incline Dumbbell Press",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-ohp",
+        "name": "Overhead Press",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-lateral",
+        "name": "Lateral Raise",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-pushdown",
+        "name": "Triceps Pushdown",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-pulldown",
+        "name": "Lat Pulldown",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-row",
+        "name": "Barbell Row",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-cable-row",
+        "name": "Seated Cable Row",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-face-pull",
+        "name": "Face Pull",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-curl",
+        "name": "Dumbbell Curl",
+        "unilateral": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-squat",
+        "name": "Barbell Back Squat",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-rdl",
+        "name": "Romanian Deadlift",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-leg-press",
+        "name": "Leg Press",
+        "plateLoaded": true,
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-leg-curl",
+        "name": "Seated Leg Curl",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      },
+      {
+        "id": "ex-calf",
+        "name": "Standing Calf Raise",
+        "updatedAt": 1794616997586,
+        "deletedAt": null
+      }
+    ],
+    "sessions": [
+      {
+        "id": "sess-split-legs-1",
+        "splitId": "split-legs",
+        "splitName": "Leg Day",
+        "startedAt": 1798051397586,
+        "completedAt": 1798055237586,
+        "exercises": [
+          {
+            "exerciseId": "ex-squat",
+            "exerciseName": "Barbell Back Squat",
+            "sets": [
+              {
+                "reps": 6,
+                "weightKg": 107.5,
+                "loggedAt": 1798051577586
+              },
+              {
+                "reps": 6,
+                "weightKg": 107.5,
+                "loggedAt": 1798051757586
+              },
+              {
+                "reps": 6,
+                "weightKg": 107.5,
+                "loggedAt": 1798051937586
+              },
+              {
+                "reps": 5,
+                "weightKg": 107.5,
+                "loggedAt": 1798052117586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1798051577586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-rdl",
+            "exerciseName": "Romanian Deadlift",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 97,
+                "loggedAt": 1798052297586
+              },
+              {
+                "reps": 8,
+                "weightKg": 97,
+                "loggedAt": 1798052477586
+              },
+              {
+                "reps": 7,
+                "weightKg": 97,
+                "loggedAt": 1798052657586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1798052297586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-press",
+            "exerciseName": "Leg Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 172,
+                "loggedAt": 1798053017586
+              },
+              {
+                "reps": 10,
+                "weightKg": 172,
+                "loggedAt": 1798053197586
+              },
+              {
+                "reps": 9,
+                "weightKg": 172,
+                "loggedAt": 1798053377586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1798053017586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-curl",
+            "exerciseName": "Seated Leg Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 48.5,
+                "loggedAt": 1798053737586
+              },
+              {
+                "reps": 12,
+                "weightKg": 48.5,
+                "loggedAt": 1798053917586
+              },
+              {
+                "reps": 11,
+                "weightKg": 48.5,
+                "loggedAt": 1798054097586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1798053737586
+          },
+          {
+            "exerciseId": "ex-calf",
+            "exerciseName": "Standing Calf Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 86,
+                "loggedAt": 1798054457586
+              },
+              {
+                "reps": 15,
+                "weightKg": 86,
+                "loggedAt": 1798054637586
+              },
+              {
+                "reps": 15,
+                "weightKg": 86,
+                "loggedAt": 1798054817586
+              },
+              {
+                "reps": 14,
+                "weightKg": 86,
+                "loggedAt": 1798054997586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1798054457586
+          }
+        ],
+        "updatedAt": 1798055237586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-pull-3",
+        "splitId": "split-pull",
+        "splitName": "Pull Day",
+        "startedAt": 1797878597586,
+        "completedAt": 1797882257586,
+        "exercises": [
+          {
+            "exerciseId": "ex-pulldown",
+            "exerciseName": "Lat Pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 64.5,
+                "loggedAt": 1797878777586
+              },
+              {
+                "reps": 10,
+                "weightKg": 64.5,
+                "loggedAt": 1797878957586
+              },
+              {
+                "reps": 10,
+                "weightKg": 64.5,
+                "loggedAt": 1797879137586
+              },
+              {
+                "reps": 9,
+                "weightKg": 64.5,
+                "loggedAt": 1797879317586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797878777586
+          },
+          {
+            "exerciseId": "ex-row",
+            "exerciseName": "Barbell Row",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797879497586
+              },
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797879677586
+              },
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797879857586
+              },
+              {
+                "reps": 7,
+                "weightKg": 75.5,
+                "loggedAt": 1797880037586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797879497586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-cable-row",
+            "exerciseName": "Seated Cable Row",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 59,
+                "loggedAt": 1797880217586
+              },
+              {
+                "reps": 10,
+                "weightKg": 59,
+                "loggedAt": 1797880397586
+              },
+              {
+                "reps": 9,
+                "weightKg": 59,
+                "loggedAt": 1797880577586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797880217586
+          },
+          {
+            "exerciseId": "ex-face-pull",
+            "exerciseName": "Face Pull",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 27,
+                "loggedAt": 1797880937586
+              },
+              {
+                "reps": 15,
+                "weightKg": 27,
+                "loggedAt": 1797881117586
+              },
+              {
+                "reps": 14,
+                "weightKg": 27,
+                "loggedAt": 1797881297586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797880937586
+          },
+          {
+            "exerciseId": "ex-curl",
+            "exerciseName": "Dumbbell Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 15,
+                "loggedAt": 1797881657586
+              },
+              {
+                "reps": 12,
+                "weightKg": 15,
+                "loggedAt": 1797881837586
+              },
+              {
+                "reps": 11,
+                "weightKg": 15,
+                "loggedAt": 1797882017586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797881657586,
+            "unilateral": true
+          }
+        ],
+        "updatedAt": 1797882257586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-push-5",
+        "splitId": "split-push",
+        "splitName": "Push Day",
+        "startedAt": 1797705797586,
+        "completedAt": 1797709457586,
+        "exercises": [
+          {
+            "exerciseId": "ex-bench",
+            "exerciseName": "Barbell Bench Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797705977586
+              },
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797706157586
+              },
+              {
+                "reps": 8,
+                "weightKg": 75.5,
+                "loggedAt": 1797706337586
+              },
+              {
+                "reps": 7,
+                "weightKg": 75.5,
+                "loggedAt": 1797706517586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797705977586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-ohp",
+            "exerciseName": "Overhead Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 45.5,
+                "loggedAt": 1797706697586
+              },
+              {
+                "reps": 8,
+                "weightKg": 45.5,
+                "loggedAt": 1797706877586
+              },
+              {
+                "reps": 7,
+                "weightKg": 45.5,
+                "loggedAt": 1797707057586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797706697586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-incline-db",
+            "exerciseName": "Incline Dumbbell Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 28,
+                "loggedAt": 1797707417586
+              },
+              {
+                "reps": 10,
+                "weightKg": 28,
+                "loggedAt": 1797707597586
+              },
+              {
+                "reps": 9,
+                "weightKg": 28,
+                "loggedAt": 1797707777586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797707417586
+          },
+          {
+            "exerciseId": "ex-lateral",
+            "exerciseName": "Lateral Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 13,
+                "loggedAt": 1797708137586
+              },
+              {
+                "reps": 15,
+                "weightKg": 13,
+                "loggedAt": 1797708317586
+              },
+              {
+                "reps": 14,
+                "weightKg": 13,
+                "loggedAt": 1797708497586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797708137586
+          },
+          {
+            "exerciseId": "ex-pushdown",
+            "exerciseName": "Triceps Pushdown",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 32.5,
+                "loggedAt": 1797708857586
+              },
+              {
+                "reps": 12,
+                "weightKg": 32.5,
+                "loggedAt": 1797709037586
+              },
+              {
+                "reps": 11,
+                "weightKg": 32.5,
+                "loggedAt": 1797709217586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797708857586
+          }
+        ],
+        "updatedAt": 1797709457586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-legs-8",
+        "splitId": "split-legs",
+        "splitName": "Leg Day",
+        "startedAt": 1797446597586,
+        "completedAt": 1797450437586,
+        "exercises": [
+          {
+            "exerciseId": "ex-squat",
+            "exerciseName": "Barbell Back Squat",
+            "sets": [
+              {
+                "reps": 6,
+                "weightKg": 105,
+                "loggedAt": 1797446777586
+              },
+              {
+                "reps": 6,
+                "weightKg": 105,
+                "loggedAt": 1797446957586
+              },
+              {
+                "reps": 6,
+                "weightKg": 105,
+                "loggedAt": 1797447137586
+              },
+              {
+                "reps": 5,
+                "weightKg": 105,
+                "loggedAt": 1797447317586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797446777586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-rdl",
+            "exerciseName": "Romanian Deadlift",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 94.5,
+                "loggedAt": 1797447497586
+              },
+              {
+                "reps": 8,
+                "weightKg": 94.5,
+                "loggedAt": 1797447677586
+              },
+              {
+                "reps": 7,
+                "weightKg": 94.5,
+                "loggedAt": 1797447857586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797447497586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-press",
+            "exerciseName": "Leg Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 168,
+                "loggedAt": 1797448217586
+              },
+              {
+                "reps": 10,
+                "weightKg": 168,
+                "loggedAt": 1797448397586
+              },
+              {
+                "reps": 9,
+                "weightKg": 168,
+                "loggedAt": 1797448577586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797448217586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-curl",
+            "exerciseName": "Seated Leg Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 47.5,
+                "loggedAt": 1797448937586
+              },
+              {
+                "reps": 12,
+                "weightKg": 47.5,
+                "loggedAt": 1797449117586
+              },
+              {
+                "reps": 11,
+                "weightKg": 47.5,
+                "loggedAt": 1797449297586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797448937586
+          },
+          {
+            "exerciseId": "ex-calf",
+            "exerciseName": "Standing Calf Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 84,
+                "loggedAt": 1797449657586
+              },
+              {
+                "reps": 15,
+                "weightKg": 84,
+                "loggedAt": 1797449837586
+              },
+              {
+                "reps": 15,
+                "weightKg": 84,
+                "loggedAt": 1797450017586
+              },
+              {
+                "reps": 14,
+                "weightKg": 84,
+                "loggedAt": 1797450197586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797449657586
+          }
+        ],
+        "updatedAt": 1797450437586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-pull-10",
+        "splitId": "split-pull",
+        "splitName": "Pull Day",
+        "startedAt": 1797273797586,
+        "completedAt": 1797277457586,
+        "exercises": [
+          {
+            "exerciseId": "ex-pulldown",
+            "exerciseName": "Lat Pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 63,
+                "loggedAt": 1797273977586
+              },
+              {
+                "reps": 10,
+                "weightKg": 63,
+                "loggedAt": 1797274157586
+              },
+              {
+                "reps": 10,
+                "weightKg": 63,
+                "loggedAt": 1797274337586
+              },
+              {
+                "reps": 9,
+                "weightKg": 63,
+                "loggedAt": 1797274517586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797273977586
+          },
+          {
+            "exerciseId": "ex-row",
+            "exerciseName": "Barbell Row",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797274697586
+              },
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797274877586
+              },
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797275057586
+              },
+              {
+                "reps": 7,
+                "weightKg": 73.5,
+                "loggedAt": 1797275237586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797274697586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-cable-row",
+            "exerciseName": "Seated Cable Row",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 58,
+                "loggedAt": 1797275417586
+              },
+              {
+                "reps": 10,
+                "weightKg": 58,
+                "loggedAt": 1797275597586
+              },
+              {
+                "reps": 9,
+                "weightKg": 58,
+                "loggedAt": 1797275777586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797275417586
+          },
+          {
+            "exerciseId": "ex-face-pull",
+            "exerciseName": "Face Pull",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 26.5,
+                "loggedAt": 1797276137586
+              },
+              {
+                "reps": 15,
+                "weightKg": 26.5,
+                "loggedAt": 1797276317586
+              },
+              {
+                "reps": 14,
+                "weightKg": 26.5,
+                "loggedAt": 1797276497586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797276137586
+          },
+          {
+            "exerciseId": "ex-curl",
+            "exerciseName": "Dumbbell Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 14.5,
+                "loggedAt": 1797276857586
+              },
+              {
+                "reps": 12,
+                "weightKg": 14.5,
+                "loggedAt": 1797277037586
+              },
+              {
+                "reps": 11,
+                "weightKg": 14.5,
+                "loggedAt": 1797277217586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797276857586,
+            "unilateral": true
+          }
+        ],
+        "updatedAt": 1797277457586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-push-12",
+        "splitId": "split-push",
+        "splitName": "Push Day",
+        "startedAt": 1797100997586,
+        "completedAt": 1797104657586,
+        "exercises": [
+          {
+            "exerciseId": "ex-bench",
+            "exerciseName": "Barbell Bench Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797101177586
+              },
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797101357586
+              },
+              {
+                "reps": 8,
+                "weightKg": 73.5,
+                "loggedAt": 1797101537586
+              },
+              {
+                "reps": 7,
+                "weightKg": 73.5,
+                "loggedAt": 1797101717586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797101177586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-ohp",
+            "exerciseName": "Overhead Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 44.5,
+                "loggedAt": 1797101897586
+              },
+              {
+                "reps": 8,
+                "weightKg": 44.5,
+                "loggedAt": 1797102077586
+              },
+              {
+                "reps": 7,
+                "weightKg": 44.5,
+                "loggedAt": 1797102257586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797101897586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-incline-db",
+            "exerciseName": "Incline Dumbbell Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 27.5,
+                "loggedAt": 1797102617586
+              },
+              {
+                "reps": 10,
+                "weightKg": 27.5,
+                "loggedAt": 1797102797586
+              },
+              {
+                "reps": 9,
+                "weightKg": 27.5,
+                "loggedAt": 1797102977586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797102617586
+          },
+          {
+            "exerciseId": "ex-lateral",
+            "exerciseName": "Lateral Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 12.5,
+                "loggedAt": 1797103337586
+              },
+              {
+                "reps": 15,
+                "weightKg": 12.5,
+                "loggedAt": 1797103517586
+              },
+              {
+                "reps": 14,
+                "weightKg": 12.5,
+                "loggedAt": 1797103697586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797103337586
+          },
+          {
+            "exerciseId": "ex-pushdown",
+            "exerciseName": "Triceps Pushdown",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 31.5,
+                "loggedAt": 1797104057586
+              },
+              {
+                "reps": 12,
+                "weightKg": 31.5,
+                "loggedAt": 1797104237586
+              },
+              {
+                "reps": 11,
+                "weightKg": 31.5,
+                "loggedAt": 1797104417586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1797104057586
+          }
+        ],
+        "updatedAt": 1797104657586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-legs-15",
+        "splitId": "split-legs",
+        "splitName": "Leg Day",
+        "startedAt": 1796841797586,
+        "completedAt": 1796845637586,
+        "exercises": [
+          {
+            "exerciseId": "ex-squat",
+            "exerciseName": "Barbell Back Squat",
+            "sets": [
+              {
+                "reps": 6,
+                "weightKg": 102.5,
+                "loggedAt": 1796841977586
+              },
+              {
+                "reps": 6,
+                "weightKg": 102.5,
+                "loggedAt": 1796842157586
+              },
+              {
+                "reps": 6,
+                "weightKg": 102.5,
+                "loggedAt": 1796842337586
+              },
+              {
+                "reps": 5,
+                "weightKg": 102.5,
+                "loggedAt": 1796842517586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796841977586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-rdl",
+            "exerciseName": "Romanian Deadlift",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 92,
+                "loggedAt": 1796842697586
+              },
+              {
+                "reps": 8,
+                "weightKg": 92,
+                "loggedAt": 1796842877586
+              },
+              {
+                "reps": 7,
+                "weightKg": 92,
+                "loggedAt": 1796843057586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796842697586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-press",
+            "exerciseName": "Leg Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 164,
+                "loggedAt": 1796843417586
+              },
+              {
+                "reps": 10,
+                "weightKg": 164,
+                "loggedAt": 1796843597586
+              },
+              {
+                "reps": 9,
+                "weightKg": 164,
+                "loggedAt": 1796843777586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796843417586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-curl",
+            "exerciseName": "Seated Leg Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 46,
+                "loggedAt": 1796844137586
+              },
+              {
+                "reps": 12,
+                "weightKg": 46,
+                "loggedAt": 1796844317586
+              },
+              {
+                "reps": 11,
+                "weightKg": 46,
+                "loggedAt": 1796844497586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796844137586
+          },
+          {
+            "exerciseId": "ex-calf",
+            "exerciseName": "Standing Calf Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 82,
+                "loggedAt": 1796844857586
+              },
+              {
+                "reps": 15,
+                "weightKg": 82,
+                "loggedAt": 1796845037586
+              },
+              {
+                "reps": 15,
+                "weightKg": 82,
+                "loggedAt": 1796845217586
+              },
+              {
+                "reps": 14,
+                "weightKg": 82,
+                "loggedAt": 1796845397586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796844857586
+          }
+        ],
+        "updatedAt": 1796845637586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-pull-17",
+        "splitId": "split-pull",
+        "splitName": "Pull Day",
+        "startedAt": 1796668997586,
+        "completedAt": 1796672657586,
+        "exercises": [
+          {
+            "exerciseId": "ex-pulldown",
+            "exerciseName": "Lat Pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 61.5,
+                "loggedAt": 1796669177586
+              },
+              {
+                "reps": 10,
+                "weightKg": 61.5,
+                "loggedAt": 1796669357586
+              },
+              {
+                "reps": 10,
+                "weightKg": 61.5,
+                "loggedAt": 1796669537586
+              },
+              {
+                "reps": 9,
+                "weightKg": 61.5,
+                "loggedAt": 1796669717586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796669177586
+          },
+          {
+            "exerciseId": "ex-row",
+            "exerciseName": "Barbell Row",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796669897586
+              },
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796670077586
+              },
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796670257586
+              },
+              {
+                "reps": 7,
+                "weightKg": 72,
+                "loggedAt": 1796670437586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796669897586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-cable-row",
+            "exerciseName": "Seated Cable Row",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 56.5,
+                "loggedAt": 1796670617586
+              },
+              {
+                "reps": 10,
+                "weightKg": 56.5,
+                "loggedAt": 1796670797586
+              },
+              {
+                "reps": 9,
+                "weightKg": 56.5,
+                "loggedAt": 1796670977586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796670617586
+          },
+          {
+            "exerciseId": "ex-face-pull",
+            "exerciseName": "Face Pull",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 25.5,
+                "loggedAt": 1796671337586
+              },
+              {
+                "reps": 15,
+                "weightKg": 25.5,
+                "loggedAt": 1796671517586
+              },
+              {
+                "reps": 14,
+                "weightKg": 25.5,
+                "loggedAt": 1796671697586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796671337586
+          },
+          {
+            "exerciseId": "ex-curl",
+            "exerciseName": "Dumbbell Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 14.5,
+                "loggedAt": 1796672057586
+              },
+              {
+                "reps": 12,
+                "weightKg": 14.5,
+                "loggedAt": 1796672237586
+              },
+              {
+                "reps": 11,
+                "weightKg": 14.5,
+                "loggedAt": 1796672417586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796672057586,
+            "unilateral": true
+          }
+        ],
+        "updatedAt": 1796672657586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-push-19",
+        "splitId": "split-push",
+        "splitName": "Push Day",
+        "startedAt": 1796496197586,
+        "completedAt": 1796499857586,
+        "exercises": [
+          {
+            "exerciseId": "ex-bench",
+            "exerciseName": "Barbell Bench Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796496377586
+              },
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796496557586
+              },
+              {
+                "reps": 8,
+                "weightKg": 72,
+                "loggedAt": 1796496737586
+              },
+              {
+                "reps": 7,
+                "weightKg": 72,
+                "loggedAt": 1796496917586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796496377586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-ohp",
+            "exerciseName": "Overhead Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 43.5,
+                "loggedAt": 1796497097586
+              },
+              {
+                "reps": 8,
+                "weightKg": 43.5,
+                "loggedAt": 1796497277586
+              },
+              {
+                "reps": 7,
+                "weightKg": 43.5,
+                "loggedAt": 1796497457586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796497097586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-incline-db",
+            "exerciseName": "Incline Dumbbell Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 26.5,
+                "loggedAt": 1796497817586
+              },
+              {
+                "reps": 10,
+                "weightKg": 26.5,
+                "loggedAt": 1796497997586
+              },
+              {
+                "reps": 9,
+                "weightKg": 26.5,
+                "loggedAt": 1796498177586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796497817586
+          },
+          {
+            "exerciseId": "ex-lateral",
+            "exerciseName": "Lateral Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 12.5,
+                "loggedAt": 1796498537586
+              },
+              {
+                "reps": 15,
+                "weightKg": 12.5,
+                "loggedAt": 1796498717586
+              },
+              {
+                "reps": 14,
+                "weightKg": 12.5,
+                "loggedAt": 1796498897586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796498537586
+          },
+          {
+            "exerciseId": "ex-pushdown",
+            "exerciseName": "Triceps Pushdown",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 30.5,
+                "loggedAt": 1796499257586
+              },
+              {
+                "reps": 12,
+                "weightKg": 30.5,
+                "loggedAt": 1796499437586
+              },
+              {
+                "reps": 11,
+                "weightKg": 30.5,
+                "loggedAt": 1796499617586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796499257586
+          }
+        ],
+        "updatedAt": 1796499857586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-legs-22",
+        "splitId": "split-legs",
+        "splitName": "Leg Day",
+        "startedAt": 1796236997586,
+        "completedAt": 1796240837586,
+        "exercises": [
+          {
+            "exerciseId": "ex-squat",
+            "exerciseName": "Barbell Back Squat",
+            "sets": [
+              {
+                "reps": 6,
+                "weightKg": 100,
+                "loggedAt": 1796237177586
+              },
+              {
+                "reps": 6,
+                "weightKg": 100,
+                "loggedAt": 1796237357586
+              },
+              {
+                "reps": 6,
+                "weightKg": 100,
+                "loggedAt": 1796237537586
+              },
+              {
+                "reps": 5,
+                "weightKg": 100,
+                "loggedAt": 1796237717586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796237177586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-rdl",
+            "exerciseName": "Romanian Deadlift",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 90,
+                "loggedAt": 1796237897586
+              },
+              {
+                "reps": 8,
+                "weightKg": 90,
+                "loggedAt": 1796238077586
+              },
+              {
+                "reps": 7,
+                "weightKg": 90,
+                "loggedAt": 1796238257586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796237897586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-press",
+            "exerciseName": "Leg Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 160,
+                "loggedAt": 1796238617586
+              },
+              {
+                "reps": 10,
+                "weightKg": 160,
+                "loggedAt": 1796238797586
+              },
+              {
+                "reps": 9,
+                "weightKg": 160,
+                "loggedAt": 1796238977586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796238617586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-leg-curl",
+            "exerciseName": "Seated Leg Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 45,
+                "loggedAt": 1796239337586
+              },
+              {
+                "reps": 12,
+                "weightKg": 45,
+                "loggedAt": 1796239517586
+              },
+              {
+                "reps": 11,
+                "weightKg": 45,
+                "loggedAt": 1796239697586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796239337586
+          },
+          {
+            "exerciseId": "ex-calf",
+            "exerciseName": "Standing Calf Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 80,
+                "loggedAt": 1796240057586
+              },
+              {
+                "reps": 15,
+                "weightKg": 80,
+                "loggedAt": 1796240237586
+              },
+              {
+                "reps": 15,
+                "weightKg": 80,
+                "loggedAt": 1796240417586
+              },
+              {
+                "reps": 14,
+                "weightKg": 80,
+                "loggedAt": 1796240597586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796240057586
+          }
+        ],
+        "updatedAt": 1796240837586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-pull-24",
+        "splitId": "split-pull",
+        "splitName": "Pull Day",
+        "startedAt": 1796064197586,
+        "completedAt": 1796067857586,
+        "exercises": [
+          {
+            "exerciseId": "ex-pulldown",
+            "exerciseName": "Lat Pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 60,
+                "loggedAt": 1796064377586
+              },
+              {
+                "reps": 10,
+                "weightKg": 60,
+                "loggedAt": 1796064557586
+              },
+              {
+                "reps": 10,
+                "weightKg": 60,
+                "loggedAt": 1796064737586
+              },
+              {
+                "reps": 9,
+                "weightKg": 60,
+                "loggedAt": 1796064917586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796064377586
+          },
+          {
+            "exerciseId": "ex-row",
+            "exerciseName": "Barbell Row",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1796065097586
+              },
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1796065277586
+              },
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1796065457586
+              },
+              {
+                "reps": 7,
+                "weightKg": 70,
+                "loggedAt": 1796065637586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796065097586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-cable-row",
+            "exerciseName": "Seated Cable Row",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 55,
+                "loggedAt": 1796065817586
+              },
+              {
+                "reps": 10,
+                "weightKg": 55,
+                "loggedAt": 1796065997586
+              },
+              {
+                "reps": 9,
+                "weightKg": 55,
+                "loggedAt": 1796066177586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796065817586
+          },
+          {
+            "exerciseId": "ex-face-pull",
+            "exerciseName": "Face Pull",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 25,
+                "loggedAt": 1796066537586
+              },
+              {
+                "reps": 15,
+                "weightKg": 25,
+                "loggedAt": 1796066717586
+              },
+              {
+                "reps": 14,
+                "weightKg": 25,
+                "loggedAt": 1796066897586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796066537586
+          },
+          {
+            "exerciseId": "ex-curl",
+            "exerciseName": "Dumbbell Curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 14,
+                "loggedAt": 1796067257586
+              },
+              {
+                "reps": 12,
+                "weightKg": 14,
+                "loggedAt": 1796067437586
+              },
+              {
+                "reps": 11,
+                "weightKg": 14,
+                "loggedAt": 1796067617586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1796067257586,
+            "unilateral": true
+          }
+        ],
+        "updatedAt": 1796067857586,
+        "deletedAt": null
+      },
+      {
+        "id": "sess-split-push-26",
+        "splitId": "split-push",
+        "splitName": "Push Day",
+        "startedAt": 1795891397586,
+        "completedAt": 1795895057586,
+        "exercises": [
+          {
+            "exerciseId": "ex-bench",
+            "exerciseName": "Barbell Bench Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1795891577586
+              },
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1795891757586
+              },
+              {
+                "reps": 8,
+                "weightKg": 70,
+                "loggedAt": 1795891937586
+              },
+              {
+                "reps": 7,
+                "weightKg": 70,
+                "loggedAt": 1795892117586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1795891577586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-ohp",
+            "exerciseName": "Overhead Press",
+            "sets": [
+              {
+                "reps": 8,
+                "weightKg": 42.5,
+                "loggedAt": 1795892297586
+              },
+              {
+                "reps": 8,
+                "weightKg": 42.5,
+                "loggedAt": 1795892477586
+              },
+              {
+                "reps": 7,
+                "weightKg": 42.5,
+                "loggedAt": 1795892657586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1795892297586,
+            "plateLoaded": true
+          },
+          {
+            "exerciseId": "ex-incline-db",
+            "exerciseName": "Incline Dumbbell Press",
+            "sets": [
+              {
+                "reps": 10,
+                "weightKg": 26,
+                "loggedAt": 1795893017586
+              },
+              {
+                "reps": 10,
+                "weightKg": 26,
+                "loggedAt": 1795893197586
+              },
+              {
+                "reps": 9,
+                "weightKg": 26,
+                "loggedAt": 1795893377586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1795893017586
+          },
+          {
+            "exerciseId": "ex-lateral",
+            "exerciseName": "Lateral Raise",
+            "sets": [
+              {
+                "reps": 15,
+                "weightKg": 12,
+                "loggedAt": 1795893737586
+              },
+              {
+                "reps": 15,
+                "weightKg": 12,
+                "loggedAt": 1795893917586
+              },
+              {
+                "reps": 14,
+                "weightKg": 12,
+                "loggedAt": 1795894097586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1795893737586
+          },
+          {
+            "exerciseId": "ex-pushdown",
+            "exerciseName": "Triceps Pushdown",
+            "sets": [
+              {
+                "reps": 12,
+                "weightKg": 30,
+                "loggedAt": 1795894457586
+              },
+              {
+                "reps": 12,
+                "weightKg": 30,
+                "loggedAt": 1795894637586
+              },
+              {
+                "reps": 11,
+                "weightKg": 30,
+                "loggedAt": 1795894817586,
+                "effort": {
+                  "toFailure": false,
+                  "rir": 1
+                }
+              }
+            ],
+            "firstLoggedAt": 1795894457586
+          }
+        ],
+        "updatedAt": 1795895057586,
+        "deletedAt": null
+      }
+    ],
+    "cycle": {
+      "days": [
+        {
+          "id": "cd-1",
+          "type": "split",
+          "splitId": "split-push"
+        },
+        {
+          "id": "cd-2",
+          "type": "split",
+          "splitId": "split-pull"
+        },
+        {
+          "id": "cd-3",
+          "type": "split",
+          "splitId": "split-legs"
+        },
+        {
+          "id": "cd-4",
+          "type": "rest"
+        },
+        {
+          "id": "cd-5",
+          "type": "split",
+          "splitId": "split-push"
+        },
+        {
+          "id": "cd-6",
+          "type": "split",
+          "splitId": "split-pull"
+        },
+        {
+          "id": "cd-7",
+          "type": "split",
+          "splitId": "split-legs"
+        },
+        {
+          "id": "cd-8",
+          "type": "rest"
+        }
+      ],
+      "currentIndex": 0,
+      "lastAdvancedAt": 1797986597586,
+      "updatedAt": 1797986597586
+    },
+    "prefs": {
+      "weightUnit": "lbs",
+      "autoAdvanceCycle": true,
+      "defaultRestSeconds": 90
+    },
+    "weight": [
+      {
+        "id": "wt-30",
+        "dateKey": "2026-11-24",
+        "loggedAt": 1795506197586,
+        "weightLbs": 181,
+        "updatedAt": 1795506197586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-28",
+        "dateKey": "2026-11-26",
+        "loggedAt": 1795678997586,
+        "weightLbs": 181.4,
+        "updatedAt": 1795678997586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-26",
+        "dateKey": "2026-11-28",
+        "loggedAt": 1795851797586,
+        "weightLbs": 180.7,
+        "updatedAt": 1795851797586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-24",
+        "dateKey": "2026-11-30",
+        "loggedAt": 1796024597586,
+        "weightLbs": 181.1,
+        "updatedAt": 1796024597586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-22",
+        "dateKey": "2026-12-02",
+        "loggedAt": 1796197397586,
+        "weightLbs": 180.5,
+        "updatedAt": 1796197397586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-20",
+        "dateKey": "2026-12-04",
+        "loggedAt": 1796370197586,
+        "weightLbs": 179.8,
+        "updatedAt": 1796370197586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-18",
+        "dateKey": "2026-12-06",
+        "loggedAt": 1796542997586,
+        "weightLbs": 180.2,
+        "updatedAt": 1796542997586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-16",
+        "dateKey": "2026-12-08",
+        "loggedAt": 1796715797586,
+        "weightLbs": 179.6,
+        "updatedAt": 1796715797586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-14",
+        "dateKey": "2026-12-10",
+        "loggedAt": 1796888597586,
+        "weightLbs": 179.9,
+        "updatedAt": 1796888597586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-12",
+        "dateKey": "2026-12-12",
+        "loggedAt": 1797061397586,
+        "weightLbs": 179.3,
+        "updatedAt": 1797061397586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-10",
+        "dateKey": "2026-12-14",
+        "loggedAt": 1797234197586,
+        "weightLbs": 178.7,
+        "updatedAt": 1797234197586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-8",
+        "dateKey": "2026-12-16",
+        "loggedAt": 1797406997586,
+        "weightLbs": 179,
+        "updatedAt": 1797406997586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-6",
+        "dateKey": "2026-12-18",
+        "loggedAt": 1797579797586,
+        "weightLbs": 178.4,
+        "updatedAt": 1797579797586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-4",
+        "dateKey": "2026-12-20",
+        "loggedAt": 1797752597586,
+        "weightLbs": 178.8,
+        "updatedAt": 1797752597586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-2",
+        "dateKey": "2026-12-22",
+        "loggedAt": 1797925397586,
+        "weightLbs": 178.1,
+        "updatedAt": 1797925397586,
+        "deletedAt": null
+      },
+      {
+        "id": "wt-0",
+        "dateKey": "2026-12-24",
+        "loggedAt": 1798098197586,
+        "weightLbs": 177.5,
+        "updatedAt": 1798098197586,
+        "deletedAt": null
+      }
+    ]
+  }
+}
