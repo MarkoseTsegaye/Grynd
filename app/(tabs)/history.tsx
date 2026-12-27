@@ -1,10 +1,7 @@
-import React, { useRef, useCallback, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
+import { View, Text, ScrollView } from 'react-native';
 import { SectionList } from 'react-native';
 import { useRouter } from 'expo-router';
-import Swipeable, {
-  type SwipeableMethods,
-} from 'react-native-gesture-handler/ReanimatedSwipeable';
 import * as Haptics from 'expo-haptics';
 import { useHistory, SessionCard } from '../../src/features/history';
 import {
@@ -12,7 +9,6 @@ import {
   getSplitFilters,
 } from '../../src/features/history/lib/sessionSummary';
 import { groupSessionsByPeriod } from '../../src/features/history/lib/groupSessions';
-import { Icon } from '../../src/shared/components/Icon';
 import { Chip } from '../../src/shared/components/Chip';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
@@ -27,12 +23,6 @@ export default function HistoryScreen() {
   const tabInset = useTabBarInset();
   const router = useRouter();
   const { sessions, isLoaded, deleteSession } = useHistory();
-  // Keyed by session id rather than a ref created inside renderItem —
-  // that produced a fresh ref object on every render, so the
-  // "close the previously open row" check compared against stale refs
-  // and only worked by accident.
-  const swipeableRefs = useRef(new Map<string, SwipeableMethods>());
-  const currentOpenId = useRef<string | null>(null);
   const [splitFilter, setSplitFilter] = useState<string | null>(null);
 
   const splitNames = useMemo(() => getSplitFilters(sessions), [sessions]);
@@ -41,23 +31,20 @@ export default function HistoryScreen() {
     [sessions, splitFilter],
   );
 
-  // Deleting a session now propagates to every signed-in device as a
-  // sync tombstone, and there is no undo — so it asks first. Declining
-  // closes the row rather than leaving it open on a destructive action.
+  // Deleting a session propagates to every signed-in device as a sync
+  // tombstone, and there is no undo — so it asks first.
   const handleDelete = useCallback(
     (session: WorkoutSession) => {
-      const row = swipeableRefs.current.get(session.id);
       showDialog(
         'Delete workout?',
         `${session.splitName} · ${formatShortDate(session.completedAt ?? session.startedAt)} will be removed from every device you're signed in on. This cannot be undone.`,
         [
-          { text: 'Cancel', style: 'cancel', onPress: () => row?.close() },
+          { text: 'Cancel', style: 'cancel' },
           {
             text: 'Delete',
             style: 'destructive',
             onPress: () => {
               void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-              row?.close();
               void deleteSession(session.id);
             },
           },
@@ -65,21 +52,6 @@ export default function HistoryScreen() {
       );
     },
     [deleteSession],
-  );
-
-  const renderRightActions = useCallback(
-    (session: WorkoutSession) => (
-      <TouchableOpacity
-        className="bg-danger items-center justify-center rounded-card mb-4"
-        style={{ width: 80 }}
-        onPress={() => handleDelete(session)}
-        accessibilityLabel={`Delete ${session.splitName} session`}
-        activeOpacity={0.8}
-      >
-        <Icon name="trash-can-outline" size={24} color="text-primary" />
-      </TouchableOpacity>
-    ),
-    [handleDelete],
   );
 
   const header = <ScreenHeader title="History" />;
@@ -150,26 +122,11 @@ export default function HistoryScreen() {
           </Text>
         )}
         renderItem={({ item: session }) => (
-          <Swipeable
-            ref={(row) => {
-              if (row) swipeableRefs.current.set(session.id, row);
-              else swipeableRefs.current.delete(session.id);
-            }}
-            renderRightActions={() => renderRightActions(session)}
-            overshootRight={false}
-            onSwipeableWillOpen={() => {
-              const openId = currentOpenId.current;
-              if (openId && openId !== session.id) {
-                swipeableRefs.current.get(openId)?.close();
-              }
-              currentOpenId.current = session.id;
-            }}
-          >
-            <SessionCard
-              session={session}
-              onPress={() => router.push(`/history/${session.id}`)}
-            />
-          </Swipeable>
+          <SessionCard
+            session={session}
+            onPress={() => router.push(`/history/${session.id}`)}
+            onDelete={() => handleDelete(session)}
+          />
         )}
       />
     </View>

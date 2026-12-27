@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { formatShortDate } from '../../../shared/lib/date';
 import { Card } from '../../../shared/components/Card';
 import { usePrefsStore } from '../../../shared/store/prefsStore';
@@ -16,6 +16,8 @@ import type { WorkoutSession } from '../../workout/types';
 interface Props {
   session: WorkoutSession;
   onPress: () => void;
+  /** Deletes the session. Rendered as a trailing trash button in the header. */
+  onDelete?: () => void;
 }
 
 /**
@@ -24,7 +26,7 @@ interface Props {
  */
 const PREVIEW_EXERCISE_COUNT = 5;
 
-export function SessionCard({ session, onPress }: Props) {
+export function SessionCard({ session, onPress, onDelete }: Props) {
   const { weightUnit, isLoaded: prefsLoaded, loadPrefs } = usePrefsStore();
   const { sessions } = useHistoryStore();
 
@@ -62,13 +64,25 @@ export function SessionCard({ session, onPress }: Props) {
       accessibilityLabel={`${session.splitName}, ${formatShortDate(session.completedAt ?? session.startedAt)}, ${summary.setCountText} — open full session`}
     >
       {/* Header: what and when */}
-      <View className="flex-row items-baseline gap-2">
-        <Text className={`text-text-primary ${textRoles.cardTitle}`} numberOfLines={1}>
-          {session.splitName}
-        </Text>
-        <Text className={`text-text-secondary ${textRoles.caption}`}>
-          · {formatShortDate(session.completedAt ?? session.startedAt)}
-        </Text>
+      <View className="flex-row items-center justify-between">
+        <View className="flex-row items-baseline gap-2 flex-1 mr-2">
+          <Text className={`text-text-primary ${textRoles.cardTitle} shrink`} numberOfLines={1}>
+            {session.splitName}
+          </Text>
+          <Text className={`text-text-secondary ${textRoles.caption}`}>
+            · {formatShortDate(session.completedAt ?? session.startedAt)}
+          </Text>
+        </View>
+        {onDelete && (
+          <TouchableOpacity
+            onPress={onDelete}
+            className="p-2.5 -my-1 -mr-2"
+            accessibilityLabel={`Delete ${session.splitName} session`}
+            activeOpacity={0.7}
+          >
+            <Icon name="trash-can-outline" size={18} color="text-secondary" />
+          </TouchableOpacity>
+        )}
       </View>
 
       <SessionSummaryStrip summary={summary} />
