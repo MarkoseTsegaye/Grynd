@@ -26,6 +26,7 @@ import {
   matchesPreviousOrder,
   plannedIdOf,
 } from '../lib/previousExerciseOrder';
+import { prefillFormValues, selectPrefillSet } from '../lib/prefillFromPrevious';
 import type { LoggedExercise, LoggedSet } from '../types';
 
 /** What the exercise picker resolves with — a real library row. */
@@ -198,6 +199,32 @@ export function useWorkout(substituteSheetRef: RefObject<BottomSheetModal | null
   useEffect(() => {
     resetLogForm();
   }, [currentExercise?.exerciseId, resetLogForm]);
+
+  // Seed the pad with last session's numbers the moment the lifter lands on an
+  // exercise, so repeating a set is one tap instead of a re-type. Only fires
+  // while the pad is untouched (both fields empty, no plates staged) and never
+  // while editing an existing set — so it can't clobber typing, and the weight
+  // that carries after the first logged set keeps it from re-firing mid-set.
+  useEffect(() => {
+    if (editingSetIndex !== null || !currentExercise) return;
+    if (repInput !== '' || weightInput !== '' || Object.keys(plates).length > 0) return;
+    const seedSet = selectPrefillSet(currentPreviousPerformance, currentExercise.sets.length);
+    if (!seedSet) return;
+    const seed = prefillFormValues(seedSet, weightUnit);
+    setRepInput(seed.repInput);
+    setWeightMode(seed.weightMode);
+    setWeightInput(seed.weightInput);
+    setPlates(seed.plates);
+    if (currentExercise.unilateral) setSetSide(seed.setSide);
+  }, [
+    currentExercise,
+    currentPreviousPerformance,
+    weightUnit,
+    editingSetIndex,
+    repInput,
+    weightInput,
+    plates,
+  ]);
 
   const clearPlates = useCallback(() => setPlates({}), []);
 
