@@ -22,6 +22,8 @@ import { usePrefsStore } from '../../src/shared/store/prefsStore';
 import { Button } from '../../src/shared/components/Button';
 import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
+import { LogWeightSheet, useWeightStore } from '../../src/features/weight';
+import { SpeedDialFab } from '../../src/shared/components/SpeedDialFab';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
@@ -46,6 +48,10 @@ export default function HomeScreen() {
   const { isUnconfigured } = useAuth();
   const { shouldShow: shouldShowSignInPrompt, dismiss: dismissSignInPrompt } = useSignInPrompt();
   const signInSheetRef = useRef<BottomSheetModal>(null);
+  const weightSheetRef = useRef<BottomSheetModal>(null);
+  const weightLoaded = useWeightStore((s) => s.isLoaded);
+  const loadWeightEntries = useWeightStore((s) => s.loadEntries);
+  const upsertWeightEntry = useWeightStore((s) => s.upsertEntry);
   const {
     loadActiveSession,
     session: activeSession,
@@ -64,6 +70,13 @@ export default function HomeScreen() {
   useEffect(() => {
     if (!prefsLoaded) loadPrefs();
   }, [prefsLoaded, loadPrefs]);
+
+  // The speed-dial logs body weight through the shared sheet, which writes the
+  // whole entry list — so the store must be hydrated first or a log would
+  // clobber existing entries.
+  useEffect(() => {
+    if (!weightLoaded) loadWeightEntries();
+  }, [weightLoaded, loadWeightEntries]);
 
   useEffect(() => {
     // History drives the sign-in prompt threshold ("≥3 finished
@@ -347,6 +360,23 @@ export default function HomeScreen() {
           </View>
         )}
       </ScrollView>
+
+      <SpeedDialFab
+        bottomInset={tabInset + layout.scrollBottom}
+        startLabel={todaySplit ? 'Start workout' : 'New workout'}
+        onStartWorkout={() =>
+          todaySplit ? startWorkoutForSplit(todaySplit.id) : router.push('/splits')
+        }
+        onLogWeight={() => weightSheetRef.current?.present()}
+      />
+
+      <LogWeightSheet
+        sheetRef={weightSheetRef}
+        entry={null}
+        onSubmit={async ({ dateKey, weightLbs }) => {
+          await upsertWeightEntry({ dateKey, weightLbs });
+        }}
+      />
 
       <SignInSheet sheetRef={signInSheetRef} />
     </View>
