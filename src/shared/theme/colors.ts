@@ -10,6 +10,9 @@ export const colors = {
   'text-disabled': '#3D3B38',
   accent: '#E8FF47',
   'accent-dim': '#B8CC2E',
+  // Translucent accent wash for a selected/active surface (e.g. the tab bar's
+  // active indicator) — reads as "lit" without the full accent fill.
+  'accent-surface': 'rgba(232,255,71,0.14)',
   success: '#3ECF6A',
   danger: '#FF4C4C',
   warning: '#FFB020',

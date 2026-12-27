@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router';
@@ -56,6 +56,24 @@ const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
 const WEB_PILL_GAP = 12;
 const WEB_PILL_HEIGHT = 60;
 const WEB_PILL_RADIUS = 22;
+
+// The selected tab gets a translucent accent pill behind its icon (a Material-3
+// style active indicator), so the current tab reads at a glance beyond the
+// icon/label colour swap.
+const tabIconStyles = StyleSheet.create({
+  wrap: {
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  active: {
+    backgroundColor: colors['accent-surface'],
+  },
+});
+
+function TabBarIcon({ focused, children }: { focused: boolean; children: React.ReactNode }) {
+  return <View style={[tabIconStyles.wrap, focused && tabIconStyles.active]}>{children}</View>;
+}
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
@@ -115,11 +133,13 @@ export default function TabsLayout() {
           title: 'Home',
           tabBarLabel: 'Home',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'home' : 'home-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'home' : 'home-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -129,27 +149,29 @@ export default function TabsLayout() {
           title: 'Splits',
           tabBarLabel: 'Splits',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'format-list-checks' : 'format-list-bulleted'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'format-list-checks' : 'format-list-bulleted'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
       <Tabs.Screen
         name="trends"
         options={{
-          title: 'Trends',
-          tabBarLabel: 'Trends',
-          // trending-up has no outlined variant in MDI; the accent color
-          // swap on focus is enough to signal state.
+          title: 'Weight',
+          tabBarLabel: 'Weight',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={'trending-up'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={'scale-bathroom'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -159,11 +181,13 @@ export default function TabsLayout() {
           title: 'History',
           tabBarLabel: 'History',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'calendar-month' : 'calendar-month-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'calendar-month' : 'calendar-month-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -173,11 +197,13 @@ export default function TabsLayout() {
           title: 'Settings',
           tabBarLabel: 'Settings',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'cog' : 'cog-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'cog' : 'cog-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
