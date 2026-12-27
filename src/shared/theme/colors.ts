@@ -1,13 +1,20 @@
 export const colors = {
-  'surface-0': '#0A0A0A',
-  'surface-1': '#141414',
-  'surface-2': '#1F1F1F',
-  'text-primary': '#F0EDE8',
-  'text-secondary': '#8A8580',
+  // "Slate" surface ramp: a cooler, slightly bluish near-black ground stepping
+  // up to raised controls. Depth is carried by the ramp plus the hairline
+  // overlays below (a lit top edge on cards), not by glow.
+  'surface-0': '#0E0E12',
+  'surface-1': '#17171B',
+  'surface-2': '#212127',
+  'text-primary': '#ECEAE6',
+  'text-secondary': '#908B86',
   'text-disabled': '#3D3B38',
   accent: '#E8FF47',
   'accent-dim': '#B8CC2E',
   success: '#3ECF6A',
   danger: '#FF4C4C',
   warning: '#FFB020',
+  // White overlays for card borders — `hairline` for the outline, `-strong`
+  // for the brighter top edge that reads as light catching the card.
+  hairline: 'rgba(255,255,255,0.06)',
+  'hairline-strong': 'rgba(255,255,255,0.11)',
 } as const;

@@ -14,8 +14,8 @@
 export const radii = {
   none: 0,
   sm: 6,
-  md: 8,
-  lg: 12,
+  md: 10,
+  lg: 14,
   xl: 16,
   full: 9999,
 } as const;
@@ -23,9 +23,10 @@ export const radii = {
 export type RadiusKey = keyof typeof radii;
 
 export const radius = {
-  /** Buttons, inputs, chips, segmented controls, icon tiles. */
+  /** Buttons, inputs, chips, segmented controls, icon tiles. Slate softens
+   *  these a touch, from 8 to 10. */
   control: radii.md,
-  /** Cards and raised panels. */
+  /** Cards and raised panels. Slate rounds these from 12 to 14. */
   card: radii.lg,
   /** Bottom sheets and large overlays. */
   sheet: radii.xl,
