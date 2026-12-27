@@ -10,9 +10,15 @@ import { useWorkoutStore, isIncompleteActiveSession } from '../../src/features/w
 import { Icon } from '../../src/shared/components/Icon';
 import { CycleStrip } from '../../src/features/splits/components/CycleStrip';
 import { buildCycleStrip } from '../../src/features/splits/lib/cycleStrip';
-import { daysBetween, getSplitActivity } from '../../src/features/splits/lib/splitActivity';
+import {
+  daysBetween,
+  formatRelativeDay,
+  getSplitActivity,
+} from '../../src/features/splits/lib/splitActivity';
 import { getSplitGlyph } from '../../src/features/splits/lib/splitGlyph';
 import { useHistory, useHistoryStore } from '../../src/features/history';
+import { buildHomeLastSession } from '../../src/features/history/lib/homeLastSession';
+import { usePrefsStore } from '../../src/shared/store/prefsStore';
 import { Button } from '../../src/shared/components/Button';
 import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
@@ -34,6 +40,9 @@ export default function HomeScreen() {
   const loadSessions = useHistoryStore((s) => s.loadSessions);
   const { cycle, isLoaded: cycleLoaded, loadCycle, advanceCycle, setCurrentIndex } =
     useCycleStore();
+  const weightUnit = usePrefsStore((s) => s.weightUnit);
+  const prefsLoaded = usePrefsStore((s) => s.isLoaded);
+  const loadPrefs = usePrefsStore((s) => s.loadPrefs);
   const { isUnconfigured } = useAuth();
   const { shouldShow: shouldShowSignInPrompt, dismiss: dismissSignInPrompt } = useSignInPrompt();
   const signInSheetRef = useRef<BottomSheetModal>(null);
@@ -51,6 +60,10 @@ export default function HomeScreen() {
   useEffect(() => {
     if (!sessionLoaded) loadActiveSession();
   }, [sessionLoaded, loadActiveSession]);
+
+  useEffect(() => {
+    if (!prefsLoaded) loadPrefs();
+  }, [prefsLoaded, loadPrefs]);
 
   useEffect(() => {
     // History drives the sign-in prompt threshold ("≥3 finished
@@ -79,6 +92,10 @@ export default function HomeScreen() {
   const stripDays = buildCycleStrip(days, currentIndex, splits);
 
   const cycleLength = days.length;
+
+  // Last time this split was trained: the top set of each exercise, so the
+  // lifter sees what to beat before they even tap Start.
+  const lastSession = todaySplit ? buildHomeLastSession(sessions, todaySplit.id, weightUnit) : null;
 
   // Sitting on the same cycle day for days usually means the cycle drifted
   // out of step with real life, not that the user trained four times.
@@ -253,6 +270,29 @@ export default function HomeScreen() {
                   accessibilityLabel="Skip today and advance the cycle"
                 />
               </View>
+              {lastSession && (
+                <View className="mt-4 pt-4 border-t border-surface-2">
+                  <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-2`}>
+                    {`LAST TIME · ${formatRelativeDay(lastSession.completedAt).toUpperCase()}`}
+                  </Text>
+                  {lastSession.exercises.slice(0, 4).map((exercise) => (
+                    <View
+                      key={exercise.exerciseId}
+                      className="flex-row items-center justify-between py-1"
+                    >
+                      <Text
+                        className={`flex-1 text-text-primary ${textRoles.body}`}
+                        numberOfLines={1}
+                      >
+                        {exercise.name}
+                      </Text>
+                      <Text className={`text-text-secondary ${textRoles.body} ml-3`}>
+                        {exercise.summary}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              )}
             </>
           ) : (
             <>
