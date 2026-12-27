@@ -8,16 +8,12 @@ import { useSplitsStore } from '../../src/features/splits';
 import { useCycleStore } from '../../src/features/splits/store/cycleStore';
 import { useWorkoutStore, isIncompleteActiveSession } from '../../src/features/workout';
 import { Icon } from '../../src/shared/components/Icon';
-import { CycleStrip } from '../../src/features/splits/components/CycleStrip';
-import { buildCycleStrip } from '../../src/features/splits/lib/cycleStrip';
 import {
   daysBetween,
-  formatRelativeDay,
   getSplitActivity,
 } from '../../src/features/splits/lib/splitActivity';
 import { getSplitGlyph } from '../../src/features/splits/lib/splitGlyph';
 import { useHistory, useHistoryStore } from '../../src/features/history';
-import { buildHomeLastSession } from '../../src/features/history/lib/homeLastSession';
 import { usePrefsStore } from '../../src/shared/store/prefsStore';
 import { Button } from '../../src/shared/components/Button';
 import { textRoles } from '../../src/shared/theme/typography';
@@ -41,9 +37,8 @@ export default function HomeScreen() {
   const { sessions } = useHistory();
   const historyLoaded = useHistoryStore((s) => s.isLoaded);
   const loadSessions = useHistoryStore((s) => s.loadSessions);
-  const { cycle, isLoaded: cycleLoaded, loadCycle, advanceCycle, setCurrentIndex } =
+  const { cycle, isLoaded: cycleLoaded, loadCycle, advanceCycle } =
     useCycleStore();
-  const weightUnit = usePrefsStore((s) => s.weightUnit);
   const prefsLoaded = usePrefsStore((s) => s.isLoaded);
   const loadPrefs = usePrefsStore((s) => s.loadPrefs);
   const { isUnconfigured } = useAuth();
@@ -103,32 +98,11 @@ export default function HomeScreen() {
     ? splits.find((s) => s.id === todayDay.splitId)
     : null;
 
-  const stripDays = buildCycleStrip(days, currentIndex, splits);
-
-  const cycleLength = days.length;
-
-  // Last time this split was trained: the top set of each exercise, so the
-  // lifter sees what to beat before they even tap Start.
-  const lastSession = todaySplit ? buildHomeLastSession(sessions, todaySplit.id, weightUnit) : null;
-
   // Sitting on the same cycle day for days usually means the cycle drifted
   // out of step with real life, not that the user trained four times.
   const daysOnCurrentDay =
     cycle?.lastAdvancedAt != null ? daysBetween(cycle.lastAdvancedAt, Date.now()) : 0;
   const staleDayHint = daysOnCurrentDay >= 2 ? `${daysOnCurrentDay} days on this day` : null;
-
-  const handlePickCycleDay = (index: number) => {
-    const target = stripDays.find((day) => day.index === index);
-    if (!target || target.state === 'today') return;
-    showDialog(
-      `Make day ${target.dayNumber} today?`,
-      `${target.label} becomes your current cycle day. Nothing you've logged changes.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Make today', onPress: () => void setCurrentIndex(index) },
-      ],
-    );
-  };
 
   const handleSkipDay = () => {
     showDialog(
@@ -140,13 +114,6 @@ export default function HomeScreen() {
       ],
     );
   };
-
-  const cycleStrip =
-    stripDays.length > 0 ? (
-      <View className="mb-3">
-        <CycleStrip days={stripDays} totalDays={cycleLength} onPickDay={handlePickCycleDay} />
-      </View>
-    ) : null;
 
   // Any unfinished session, however it was left. The standalone card that
   // used to sit here is gone: ActiveWorkoutBanner now surfaces this from
@@ -239,7 +206,6 @@ export default function HomeScreen() {
             </View>
           ) : todayDay.type === 'split' ? (
             <>
-              {cycleStrip}
               <View className="flex-row items-center gap-2 mb-1">
                 <Icon
                   name={getSplitGlyph(todaySplit?.name ?? '')}
@@ -284,33 +250,9 @@ export default function HomeScreen() {
                   accessibilityLabel="Skip today and advance the cycle"
                 />
               </View>
-              {lastSession && (
-                <View className="mt-4 pt-4 border-t border-hairline">
-                  <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-2`}>
-                    {`LAST TIME · ${formatRelativeDay(lastSession.completedAt).toUpperCase()}`}
-                  </Text>
-                  {lastSession.exercises.slice(0, 4).map((exercise) => (
-                    <View
-                      key={exercise.exerciseId}
-                      className="flex-row items-center justify-between py-1"
-                    >
-                      <Text
-                        className={`flex-1 text-text-primary ${textRoles.body}`}
-                        numberOfLines={1}
-                      >
-                        {exercise.name}
-                      </Text>
-                      <Text className={`text-text-secondary ${textRoles.body} ml-3`}>
-                        {exercise.summary}
-                      </Text>
-                    </View>
-                  ))}
-                </View>
-              )}
             </>
           ) : (
             <>
-              {cycleStrip}
               <View className="flex-row items-center gap-2 mb-1">
                 <Icon name="sleep" size={20} color="text-secondary" />
                 <Text className={`text-text-primary ${textRoles.listTitle}`}>Rest day</Text>
