@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { Icon } from '../../../shared/components/Icon';
 import { textRoles } from '../../../shared/theme/typography';
 import { NumberPad, applyKey } from './NumberPad';
+import { Card } from '../../../shared/components/Card';
 import { useHaptics } from '../../../shared/hooks/useHaptics';
 import { formatWeight } from '../../../shared/lib/weight';
 import { RIR_OPTIONS, describeRir, formatRir, formatRirOption } from '../lib/effort';
@@ -139,7 +140,7 @@ export function LogPad({
   /* ---------------- collapsed ---------------- */
   if (collapsed) {
     return (
-      <View className="bg-surface-1 rounded-2xl px-3 pb-3 pt-1">
+      <Card variant="raised" className="px-3 pb-3 pt-1">
         <GrabHandle label="Log a set" collapsed onPress={onToggleCollapsed} />
         <TouchableOpacity
           className="flex-row items-center gap-3"
@@ -162,13 +163,13 @@ export function LogPad({
             <Text className={`text-surface-0 ${textRoles.buttonLabel}`}>Log</Text>
           </View>
         </TouchableOpacity>
-      </View>
+      </Card>
     );
   }
 
   /* ---------------- expanded ---------------- */
   return (
-    <View className="bg-surface-1 rounded-2xl px-3 pb-3 pt-1">
+    <Card variant="raised" className="px-3 pb-3 pt-1">
       <GrabHandle
         label={isEditing ? 'Cancel edit' : 'Hide pad'}
         collapsed={false}
@@ -398,7 +399,7 @@ export function LogPad({
           {isEditing ? 'Save set' : 'Log set'}
         </Text>
       </TouchableOpacity>
-    </View>
+    </Card>
   );
 }
 

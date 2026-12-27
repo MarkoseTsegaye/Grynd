@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import { formatShortDate } from '../../../shared/lib/date';
+import { Card } from '../../../shared/components/Card';
 import { usePrefsStore } from '../../../shared/store/prefsStore';
 import { textRoles } from '../../../shared/theme/typography';
 import { Icon } from '../../../shared/components/Icon';
@@ -55,12 +56,10 @@ export function SessionCard({ session, onPress }: Props) {
   const extraCount = session.exercises.length - lines.length;
 
   return (
-    <TouchableOpacity
-      className="bg-surface-1 rounded-lg px-4 pt-3 mb-4"
+    <Card
+      className="px-4 pt-3 mb-4"
       onPress={onPress}
-      accessibilityRole="button"
       accessibilityLabel={`${session.splitName}, ${formatShortDate(session.completedAt ?? session.startedAt)}, ${summary.setCountText} — open full session`}
-      activeOpacity={0.7}
     >
       {/* Header: what and when */}
       <View className="flex-row items-baseline gap-2">
@@ -77,7 +76,7 @@ export function SessionCard({ session, onPress }: Props) {
       {lines.map(({ key, name, line }, index) => (
         <View
           key={key}
-          className={`flex-row items-center gap-2 py-1.5 ${index > 0 ? 'border-t border-surface-2' : ''}`}
+          className={`flex-row items-center gap-2 py-1.5 ${index > 0 ? 'border-t border-hairline' : ''}`}
         >
           <Text
             className={`flex-1 text-text-primary ${textRoles.listItemTitle}`}
@@ -93,13 +92,13 @@ export function SessionCard({ session, onPress }: Props) {
       ))}
 
       {/* Tap-through affordance — the card was already tappable but never said so */}
-      <View className="flex-row items-center justify-center gap-1 border-t border-surface-2 mt-1.5 py-3">
+      <View className="flex-row items-center justify-center gap-1 border-t border-hairline mt-1.5 py-3">
         <Text className={`text-accent ${textRoles.toggleLabel}`}>
           View session
           {extraCount > 0 ? ` · +${pluralize(extraCount, 'exercise')}` : ''}
         </Text>
         <Icon name="chevron-right" size={16} color="accent" />
       </View>
-    </TouchableOpacity>
+    </Card>
   );
 }

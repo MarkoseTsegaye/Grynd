@@ -24,6 +24,7 @@ import { textRoles } from '../../src/shared/theme/typography';
 import { SignInPromptCard, SignInSheet, useSignInPrompt } from '../../src/features/auth';
 import { LogWeightSheet, useWeightStore } from '../../src/features/weight';
 import { SpeedDialFab } from '../../src/shared/components/SpeedDialFab';
+import { Card } from '../../src/shared/components/Card';
 import { SyncStatusDot } from '../../src/shared/components/SyncStatusDot';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
@@ -219,7 +220,7 @@ export default function HomeScreen() {
         )}
 
         {/* Today card */}
-        <View className="mx-5 mb-4 bg-surface-1 rounded-xl px-4 py-4">
+        <Card variant="raised" className="mx-5 mb-4 px-4 py-4">
           <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-1`}>TODAY</Text>
           {!cycleLoaded ? (
             <Text className={`text-text-secondary ${textRoles.body}`}>Loading...</Text>
@@ -284,7 +285,7 @@ export default function HomeScreen() {
                 />
               </View>
               {lastSession && (
-                <View className="mt-4 pt-4 border-t border-surface-2">
+                <View className="mt-4 pt-4 border-t border-hairline">
                   <Text className={`text-text-secondary ${textRoles.sectionLabelCompact} mb-2`}>
                     {`LAST TIME · ${formatRelativeDay(lastSession.completedAt).toUpperCase()}`}
                   </Text>
@@ -328,7 +329,7 @@ export default function HomeScreen() {
               />
             </>
           )}
-        </View>
+        </Card>
 
         {/* All Splits section */}
         {splits.length > 0 && (
