@@ -6,6 +6,8 @@ import { Tabs } from 'expo-router';
 import { Icon } from '../../src/shared/components/Icon';
 import { colors } from '../../src/shared/theme/colors';
 import { typography } from '../../src/shared/theme/typography';
+import { layout } from '../../src/shared/theme/spacing';
+import { shadow } from '../../src/shared/theme/elevation';
 import { TAB_BAR_FLOATS } from '../../src/shared/hooks/useTabBarInset';
 
 // React Navigation's BottomTabBar reserves `paddingBottom: insets.bottom`
@@ -45,11 +47,19 @@ const isWeb = Platform.OS === 'web';
 // the PWA inset handling below untouched.
 const TAB_LABEL_FONT_SIZE = typography.sizes['3xs'];
 const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
-const TAB_BAR_BOTTOM_CLEARANCE = 10;
+
+// Web/PWA: the bar becomes a floating rounded pill (the Slate look) — inset
+// from the edges, rounded, lifted off the bottom with a shadow and the hairline
+// top-highlight. iOS keeps its blurred floating bar; Android keeps the opaque
+// bar. Kept non-absolute so React Navigation still reserves its space and scene
+// content clears it without manual inset maths.
+const WEB_PILL_GAP = 12;
+const WEB_PILL_HEIGHT = 60;
+const WEB_PILL_RADIUS = 22;
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const compactBottomInset = isWeb && insets.bottom > 0;
+  const webPillBottom = (insets.bottom || 0) + WEB_PILL_GAP;
 
   return (
     <Tabs
@@ -64,10 +74,21 @@ export default function TabsLayout() {
               backgroundColor: 'transparent',
               borderTopColor: colors['surface-2'],
             }
+          : isWeb
+          ? {
+              marginHorizontal: layout.screenGutter,
+              marginBottom: webPillBottom,
+              height: WEB_PILL_HEIGHT,
+              borderRadius: WEB_PILL_RADIUS,
+              borderWidth: 1,
+              borderColor: colors.hairline,
+              borderTopColor: colors['hairline-strong'],
+              backgroundColor: colors['surface-1'],
+              ...shadow('floating'),
+            }
           : {
               backgroundColor: colors['surface-1'],
               borderTopColor: colors['surface-2'],
-              ...(compactBottomInset ? { paddingBottom: TAB_BAR_BOTTOM_CLEARANCE } : null),
             },
         tabBarBackground: TAB_BAR_FLOATS
           ? () => (
@@ -78,7 +99,6 @@ export default function TabsLayout() {
               />
             )
           : undefined,
-        tabBarItemStyle: compactBottomInset ? { justifyContent: 'flex-end' } : undefined,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors['text-secondary'],
         tabBarLabelStyle: {

@@ -70,7 +70,7 @@ export default function HistoryScreen() {
   const renderRightActions = useCallback(
     (session: WorkoutSession) => (
       <TouchableOpacity
-        className="bg-danger items-center justify-center rounded-lg mb-4"
+        className="bg-danger items-center justify-center rounded-card mb-4"
         style={{ width: 80 }}
         onPress={() => handleDelete(session)}
         accessibilityLabel={`Delete ${session.splitName} session`}

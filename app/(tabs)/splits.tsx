@@ -100,7 +100,7 @@ export default function SplitsScreen() {
   const renderRightActions = useCallback(
     (split: Split) => (
       <TouchableOpacity
-        className="bg-danger items-center justify-center rounded-lg mb-3"
+        className="bg-danger items-center justify-center rounded-card mb-3"
         style={{ width: 80 }}
         onPress={() => confirmDeleteSplit(split)}
         accessibilityLabel={`Delete ${split.name}`}
@@ -146,7 +146,7 @@ export default function SplitsScreen() {
 
     return (
       <ScaleDecorator>
-        <View className={isActive ? 'bg-surface-2 rounded-lg' : ''}>
+        <View className={isActive ? 'bg-surface-2 rounded-card' : ''}>
           {/* Two pan handlers share this row — the list's drag (armed only by
               the handle's long-press) and the swipe. Suppressing the swipe on
               the row being dragged keeps them from racing mid-drag. */}

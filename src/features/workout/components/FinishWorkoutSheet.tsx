@@ -19,6 +19,14 @@ import {
   toDateKey,
 } from '../../../shared/lib/date';
 import { textRoles } from '../../../shared/theme/typography';
+import { usePrefsStore } from '../../../shared/store/prefsStore';
+import { useHistoryStore } from '../../history';
+import { getSessionSummary } from '../../history/lib/sessionSummary';
+import { SessionSummaryStrip } from '../../history/components/SessionSummaryStrip';
+import {
+  formatPersonalBestNames,
+  getSessionPersonalBests,
+} from '../../history/lib/sessionPersonalBests';
 import type { WorkoutSession } from '../types';
 
 interface Props {
@@ -37,15 +45,36 @@ export function FinishWorkoutSheet({
   onChange,
 }: Props) {
   const insets = useSafeAreaInsets();
-  // Index 0 is the confirm; index 1 only exists for the date picker.
-  const snapPoints = useMemo(() => ['45%', '72%'], []);
+  // Index 0 is the summary + confirm; index 1 only exists for the date picker.
+  const snapPoints = useMemo(() => ['52%', '80%'], []);
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const weightUnit = usePrefsStore((s) => s.weightUnit);
+  const allSessions = useHistoryStore((s) => s.sessions);
+
   const exerciseCount = session.exercises.length;
-  const totalSets = session.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
+
+  // Preview the session as if it finished on the chosen date, so the duration
+  // and PR check reflect what Confirm will actually save. The live session has
+  // no completedAt yet, and the PR series skips unfinished sessions — so it is
+  // added to the comparison here, standing in as the latest point.
+  const completedAtPreview = dateToCompletedAtMs(selectedDate, session.startedAt);
+  const previewSession = useMemo(
+    () => ({ ...session, completedAt: completedAtPreview }),
+    [session, completedAtPreview],
+  );
+  const summary = useMemo(
+    () => getSessionSummary(previewSession, weightUnit),
+    [previewSession, weightUnit],
+  );
+  const personalBests = useMemo(() => {
+    const others = allSessions.filter((s) => s.id !== session.id);
+    return getSessionPersonalBests(previewSession, [...others, previewSession]);
+  }, [allSessions, previewSession, session.id]);
+
   const isFutureDate = isFutureCalendarDay(selectedDate);
   const isToday = toDateKey(selectedDate) === dateKeyToday();
   const canConfirm = !isFutureDate && !isConfirming;
@@ -125,20 +154,22 @@ export function FinishWorkoutSheet({
           className={`text-text-primary ${textRoles.cardTitleSmall} mb-1`}
           accessibilityRole="header"
         >
-          Finish Workout
+          Workout complete
         </Text>
-        <Text className={`text-text-secondary ${textRoles.bodySmall} mb-4`} numberOfLines={1}>
-          {session.splitName}
+        <Text className={`text-text-secondary ${textRoles.bodySmall} mb-3`} numberOfLines={1}>
+          {session.splitName} · {exerciseCount} {exerciseCount === 1 ? 'exercise' : 'exercises'}
         </Text>
 
-        <View className="flex-row justify-between mb-4 px-1">
-          <Text className={`text-text-secondary ${textRoles.caption}`}>
-            {exerciseCount} {exerciseCount === 1 ? 'exercise' : 'exercises'}
-          </Text>
-          <Text className={`text-text-secondary ${textRoles.caption}`}>
-            {totalSets} {totalSets === 1 ? 'set' : 'sets'}
-          </Text>
-        </View>
+        <SessionSummaryStrip summary={summary} />
+
+        {personalBests.length > 0 && (
+          <View className="flex-row items-center gap-2 mt-2 mb-1 px-1">
+            <Icon name="trophy" size={18} color="accent" />
+            <Text className={`flex-1 text-accent ${textRoles.bodySmall}`} numberOfLines={2}>
+              New best on {formatPersonalBestNames(personalBests)}
+            </Text>
+          </View>
+        )}
 
         <TouchableOpacity
           className="flex-row items-center justify-center gap-1 h-11"

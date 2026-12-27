@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Icon } from '../../../shared/components/Icon';
 import { Badge } from '../../../shared/components/Badge';
+import { Card } from '../../../shared/components/Card';
 import { colors } from '../../../shared/theme/colors';
 import { getSplitGlyph } from '../lib/splitGlyph';
 import { textRoles } from '../../../shared/theme/typography';
@@ -54,11 +55,12 @@ export function SplitCard({
   const inner = (
     // Today's split gets an accent edge and tag so the hero card and this list
     // stay in sync — otherwise every row looks equally like "the" workout.
-    <View
-      className="bg-surface-1 rounded-lg px-4 py-4 mb-3"
+    <Card
+      className="px-4 py-4 mb-3"
       // Inline width on purpose: with `border-l-2 border-accent` NativeWind
       // applies the colour but resolves borderLeftWidth to 0, so the accent
-      // edge rendered invisibly. Verified in the web build.
+      // edge rendered invisibly. Verified in the web build. It coexists with
+      // the Card's hairline border — only the left edge is overridden.
       style={isToday ? { borderLeftWidth: 3, borderLeftColor: colors.accent } : undefined}
     >
       <View className="flex-row items-center justify-between">
@@ -101,7 +103,7 @@ export function SplitCard({
           color={isStartMode ? 'accent' : 'text-secondary'}
         />
       </View>
-    </View>
+    </Card>
   );
 
   const activate = onPress ?? onManage;
