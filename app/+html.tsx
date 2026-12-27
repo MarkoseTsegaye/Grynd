@@ -13,18 +13,16 @@ import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html
  * status-bar style so the standalone shell blends into the dark theme.
  */
 const backgroundColor = colors['surface-0'];
-const tabBarColor = colors['surface-1'];
 
 /*
  * Paint the html/body dark so the env(safe-area-inset-*) regions around the
  * viewport (visible now that we opted into viewport-fit=cover) blend into the
- * tab bar / status bar area instead of exposing the browser's default white.
+ * status bar / home-indicator area instead of exposing the browser's default
+ * white.
  *
- * The pseudo-element paints only the bottom safe-area strip with the tab bar's
- * surface-1 color so the ~34 px iOS home-indicator gap visually blends into
- * the tab bar (which react-navigation on web positions above that safe area
- * with its own offset). The top safe area keeps the surface-0 body color so
- * the screen header still reads as content, not tab bar.
+ * The tab bar now floats as a pill above the home indicator, so the bottom
+ * safe-area strip is ground — painted surface-0 to match the body — rather than
+ * the old opaque-bar surface-1.
  */
 const rootStyles = [
   `html,body{background-color:${backgroundColor};color-scheme:dark;}`,
@@ -37,7 +35,7 @@ const rootStyles = [
   'position:fixed;',
   'left:0;right:0;bottom:0;',
   'height:env(safe-area-inset-bottom);',
-  `background-color:${tabBarColor};`,
+  `background-color:${backgroundColor};`,
   'pointer-events:none;',
   'z-index:0;',
   '}',
