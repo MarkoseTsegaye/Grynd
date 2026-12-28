@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router';
@@ -53,9 +53,34 @@ const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
 // top-highlight. iOS keeps its blurred floating bar; Android keeps the opaque
 // bar. Kept non-absolute so React Navigation still reserves its space and scene
 // content clears it without manual inset maths.
-const WEB_PILL_GAP = 12;
+const WEB_PILL_GAP = 6;
 const WEB_PILL_HEIGHT = 60;
 const WEB_PILL_RADIUS = 22;
+// React Navigation's BottomTabBar adds `paddingBottom: spacing/2 + insets.bottom`
+// inside the bar. On a home-indicator device that pushes the icons to the top of
+// our fixed-height pill and, with our own marginBottom, double-counts the safe
+// area so the bar floats far too high. We override the inner vertical padding to
+// a small symmetric value so the icons stay centred, and clear the indicator
+// once via marginBottom.
+const WEB_PILL_PAD = 8;
+
+// The selected tab gets a translucent accent pill behind its icon (a Material-3
+// style active indicator), so the current tab reads at a glance beyond the
+// icon/label colour swap.
+const tabIconStyles = StyleSheet.create({
+  wrap: {
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  active: {
+    backgroundColor: colors['accent-surface'],
+  },
+});
+
+function TabBarIcon({ focused, children }: { focused: boolean; children: React.ReactNode }) {
+  return <View style={[tabIconStyles.wrap, focused && tabIconStyles.active]}>{children}</View>;
+}
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
@@ -79,6 +104,10 @@ export default function TabsLayout() {
               marginHorizontal: layout.screenGutter,
               marginBottom: webPillBottom,
               height: WEB_PILL_HEIGHT,
+              // Override RN's `spacing/2 + insets.bottom` so the icons stay
+              // centred in the pill and the safe area isn't counted twice.
+              paddingTop: WEB_PILL_PAD,
+              paddingBottom: WEB_PILL_PAD,
               borderRadius: WEB_PILL_RADIUS,
               borderWidth: 1,
               borderColor: colors.hairline,
@@ -115,11 +144,13 @@ export default function TabsLayout() {
           title: 'Home',
           tabBarLabel: 'Home',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'home' : 'home-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'home' : 'home-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -129,27 +160,29 @@ export default function TabsLayout() {
           title: 'Splits',
           tabBarLabel: 'Splits',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'format-list-checks' : 'format-list-bulleted'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'format-list-checks' : 'format-list-bulleted'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
       <Tabs.Screen
         name="trends"
         options={{
-          title: 'Trends',
-          tabBarLabel: 'Trends',
-          // trending-up has no outlined variant in MDI; the accent color
-          // swap on focus is enough to signal state.
+          title: 'Weight',
+          tabBarLabel: 'Weight',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={'trending-up'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={'scale-bathroom'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -159,11 +192,13 @@ export default function TabsLayout() {
           title: 'History',
           tabBarLabel: 'History',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'calendar-month' : 'calendar-month-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'calendar-month' : 'calendar-month-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />
@@ -173,11 +208,13 @@ export default function TabsLayout() {
           title: 'Settings',
           tabBarLabel: 'Settings',
           tabBarIcon: ({ focused }) => (
-            <Icon
-              name={focused ? 'cog' : 'cog-outline'}
-              size={24}
-              color={focused ? 'accent' : 'text-secondary'}
-            />
+            <TabBarIcon focused={focused}>
+              <Icon
+                name={focused ? 'cog' : 'cog-outline'}
+                size={24}
+                color={focused ? 'accent' : 'text-secondary'}
+              />
+            </TabBarIcon>
           ),
         }}
       />

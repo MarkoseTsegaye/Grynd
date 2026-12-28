@@ -26,6 +26,8 @@ interface Props {
   /** Splits tab: starts a reorder drag. Rendered inside the card so the row
    *  reads as one object rather than a handle floating in the gutter. */
   onDrag?: () => void;
+  /** Splits tab: deletes the split. Rendered as a trailing trash button. */
+  onDelete?: () => void;
 }
 
 export function SplitCard({
@@ -38,6 +40,7 @@ export function SplitCard({
   cycleLabel,
   showNotInCycle,
   onDrag,
+  onDelete,
 }: Props) {
   const isStartMode = !!onPress && !onManage;
 
@@ -95,8 +98,16 @@ export function SplitCard({
             {captionParts.join(' · ')}
           </Text>
         </View>
-        {/* Manage mode deletes by swipe now, so the trailing slot says where
-            the row goes instead of offering a second destructive target. */}
+        {onDelete && (
+          <TouchableOpacity
+            onPress={onDelete}
+            className="p-2.5 -my-1"
+            accessibilityLabel={`Delete ${split.name}`}
+            activeOpacity={0.7}
+          >
+            <Icon name="trash-can-outline" size={18} color="text-secondary" />
+          </TouchableOpacity>
+        )}
         <Icon
           name={isStartMode ? 'play-circle-outline' : 'chevron-right'}
           size={20}

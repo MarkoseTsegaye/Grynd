@@ -1,11 +1,8 @@
 import React, { useState, useRef, useMemo, useCallback, useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import DraggableFlatList, { ScaleDecorator } from 'react-native-draggable-flatlist';
-import Swipeable, {
-  type SwipeableMethods,
-} from 'react-native-gesture-handler/ReanimatedSwipeable';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import * as Haptics from 'expo-haptics';
 import { useSplitsList, SplitCard } from '../../src/features/splits';
@@ -13,7 +10,6 @@ import { useSplitsStore } from '../../src/features/splits';
 import { CreateSplitSheet } from '../../src/features/splits/components/CreateSplitSheet';
 import { Button } from '../../src/shared/components/Button';
 import { shadow } from '../../src/shared/theme/elevation';
-import { Icon } from '../../src/shared/components/Icon';
 import { ScreenHeader } from '../../src/shared/components/ScreenHeader';
 import { useTabBarInset } from '../../src/shared/hooks/useTabBarInset';
 import { EmptyState } from '../../src/shared/components/EmptyState';
@@ -45,13 +41,7 @@ export default function SplitsScreen() {
 
   const createSheetRef = useRef<BottomSheetModal>(null);
 
-
-  // Same registry as History: a ref created inside renderItem is a new object
-  // every render, so "close the previously open row" compares against stale refs.
-  const swipeableRefs = useRef(new Map<string, SwipeableMethods>());
-  const currentOpenId = useRef<string | null>(null);
-
-  // The hint retires itself once either gesture has been used.
+  // The hint retires itself once the reorder gesture has been used.
   const [showGestureHint, setShowGestureHint] = useState(false);
   useEffect(() => {
     void AsyncStorage.getItem(STORAGE_KEYS.SPLITS_GESTURE_HINT_SEEN).then((seen) => {
@@ -65,24 +55,19 @@ export default function SplitsScreen() {
     });
   }, []);
 
-  // A dialog, not a sheet — the same idiom History's swipe-delete uses. A
-  // sheet is somewhere to do something; a destructive yes/no is a question.
-  // Either way out closes the row: backing out of a destructive action
-  // shouldn't leave it parked on its red button.
+  // A dialog, not a sheet: a destructive yes/no is a question.
   const confirmDeleteSplit = useCallback(
     (split: Split) => {
-      const closeRow = () => swipeableRefs.current.get(split.id)?.close();
       showDialog(
         `Delete ${split.name}?`,
         "This removes it from every device you're signed in on and cannot be undone. Any cycle days using this split will be set to rest days.",
         [
-          { text: 'Cancel', style: 'cancel', onPress: closeRow },
+          { text: 'Cancel', style: 'cancel' },
           {
             text: 'Delete',
             style: 'destructive',
             onPress: () => {
               void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-              closeRow();
               void deleteSplit(split.id);
             },
           },
@@ -96,21 +81,6 @@ export default function SplitsScreen() {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     createSheetRef.current?.present();
   }, []);
-
-  const renderRightActions = useCallback(
-    (split: Split) => (
-      <TouchableOpacity
-        className="bg-danger items-center justify-center rounded-card mb-3"
-        style={{ width: 80 }}
-        onPress={() => confirmDeleteSplit(split)}
-        accessibilityLabel={`Delete ${split.name}`}
-        activeOpacity={0.8}
-      >
-        <Icon name="trash-can-outline" size={24} color="text-primary" />
-      </TouchableOpacity>
-    ),
-    [confirmDeleteSplit],
-  );
 
   const ctaBottomOffset = FLOATING_CTA_GAP + tabInset;
   const listBottomPadding = ctaBottomOffset + FLOATING_CTA_HEIGHT + 16;
@@ -141,38 +111,13 @@ export default function SplitsScreen() {
         showNotInCycle={!getCycleUsage(cycle?.days ?? [], split.id).inCycle}
         onDrag={drag}
         onManage={() => router.push(`/splits/${split.id}`)}
+        onDelete={() => confirmDeleteSplit(split)}
       />
     );
 
     return (
       <ScaleDecorator>
-        <View className={isActive ? 'bg-surface-2 rounded-card' : ''}>
-          {/* Two pan handlers share this row — the list's drag (armed only by
-              the handle's long-press) and the swipe. Suppressing the swipe on
-              the row being dragged keeps them from racing mid-drag. */}
-          {isActive ? (
-            card
-          ) : (
-            <Swipeable
-              ref={(row) => {
-                if (row) swipeableRefs.current.set(split.id, row);
-                else swipeableRefs.current.delete(split.id);
-              }}
-              renderRightActions={() => renderRightActions(split)}
-              overshootRight={false}
-              onSwipeableWillOpen={() => {
-                retireGestureHint();
-                const openId = currentOpenId.current;
-                if (openId && openId !== split.id) {
-                  swipeableRefs.current.get(openId)?.close();
-                }
-                currentOpenId.current = split.id;
-              }}
-            >
-              {card}
-            </Swipeable>
-          )}
-        </View>
+        <View className={isActive ? 'bg-surface-2 rounded-card' : ''}>{card}</View>
       </ScaleDecorator>
     );
   }
@@ -210,7 +155,7 @@ export default function SplitsScreen() {
         ListFooterComponent={
           showGestureHint && splits.length > 1 ? (
             <Text className={`text-text-secondary ${textRoles.caption} text-center pt-1`}>
-              Swipe left to delete · hold the handle to reorder
+              Hold the handle to reorder
             </Text>
           ) : undefined
         }
