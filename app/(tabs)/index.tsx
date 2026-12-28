@@ -170,12 +170,18 @@ export default function HomeScreen() {
         right={!isUnconfigured ? <SyncStatusDot size={9} /> : undefined}
       />
 
-      {/* The tab bar clears the home indicator; this clears the floating
-          active-workout banner, which sits over the bottom of the list. */}
+      {/* Reserve the extra active-workout-banner clearance only when a workout
+          is actually in progress — otherwise the list ended with a large empty
+          gap above the tab bar. */}
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: layout.scrollBottom * 2 + tabInset }}
+        contentContainerStyle={{
+          paddingBottom:
+            layout.scrollBottom +
+            (isIncompleteActiveSession(activeSession) ? layout.scrollBottom : 0) +
+            tabInset,
+        }}
       >
         {shouldShowSignInPrompt && (
           <View className="mx-5 mb-4">

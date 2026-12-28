@@ -53,9 +53,16 @@ const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
 // top-highlight. iOS keeps its blurred floating bar; Android keeps the opaque
 // bar. Kept non-absolute so React Navigation still reserves its space and scene
 // content clears it without manual inset maths.
-const WEB_PILL_GAP = 12;
+const WEB_PILL_GAP = 6;
 const WEB_PILL_HEIGHT = 60;
 const WEB_PILL_RADIUS = 22;
+// React Navigation's BottomTabBar adds `paddingBottom: spacing/2 + insets.bottom`
+// inside the bar. On a home-indicator device that pushes the icons to the top of
+// our fixed-height pill and, with our own marginBottom, double-counts the safe
+// area so the bar floats far too high. We override the inner vertical padding to
+// a small symmetric value so the icons stay centred, and clear the indicator
+// once via marginBottom.
+const WEB_PILL_PAD = 8;
 
 // The selected tab gets a translucent accent pill behind its icon (a Material-3
 // style active indicator), so the current tab reads at a glance beyond the
@@ -97,6 +104,10 @@ export default function TabsLayout() {
               marginHorizontal: layout.screenGutter,
               marginBottom: webPillBottom,
               height: WEB_PILL_HEIGHT,
+              // Override RN's `spacing/2 + insets.bottom` so the icons stay
+              // centred in the pill and the safe area isn't counted twice.
+              paddingTop: WEB_PILL_PAD,
+              paddingBottom: WEB_PILL_PAD,
               borderRadius: WEB_PILL_RADIUS,
               borderWidth: 1,
               borderColor: colors.hairline,
