@@ -1,10 +1,11 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePathname, useRouter } from 'expo-router';
 import { Icon } from '../../../shared/components/Icon';
 import { showDialog } from '../../../shared/lib/dialog';
 import { textRoles } from '../../../shared/theme/typography';
+import { webTabBarInset } from '../../../shared/theme/tabBar';
 import { useWorkoutStore } from '../store/workoutStore';
 import { isIncompleteActiveSession, isWorkoutRoute } from '../lib/workoutRoute';
 
@@ -46,8 +47,14 @@ export function ActiveWorkoutBanner() {
   if (!isIncompleteActiveSession(session)) return null;
   if (isWorkoutRoute(pathname)) return null;
 
+  // On web the tab bar is the floating pill; clear its occupied height so the
+  // banner sits just above it. Native keeps React Navigation's own bar height.
+  const tabBarClearance =
+    Platform.OS === 'web'
+      ? webTabBarInset(insets.bottom)
+      : TAB_BAR_CONTENT_HEIGHT + insets.bottom;
   const bottomOffset = TAB_ROUTES.has(pathname)
-    ? TAB_BAR_CONTENT_HEIGHT + insets.bottom + GAP
+    ? tabBarClearance + GAP
     : insets.bottom + GAP;
 
   return (

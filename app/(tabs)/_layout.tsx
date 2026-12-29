@@ -9,6 +9,12 @@ import { typography } from '../../src/shared/theme/typography';
 import { layout } from '../../src/shared/theme/spacing';
 import { shadow } from '../../src/shared/theme/elevation';
 import { TAB_BAR_FLOATS } from '../../src/shared/hooks/useTabBarInset';
+import {
+  WEB_PILL_HEIGHT,
+  WEB_PILL_RADIUS,
+  WEB_PILL_PAD,
+  webPillBottom,
+} from '../../src/shared/theme/tabBar';
 
 // React Navigation's BottomTabBar reserves `paddingBottom: insets.bottom`
 // (~34 px on iOS) inside the tab bar for the safe-area/home-indicator area
@@ -48,21 +54,14 @@ const isWeb = Platform.OS === 'web';
 const TAB_LABEL_FONT_SIZE = typography.sizes['3xs'];
 const TAB_LABEL_LINE_HEIGHT = typography.lineHeights['3xs'];
 
-// Web/PWA: the bar becomes a floating rounded pill (the Slate look) — inset
-// from the edges, rounded, lifted off the bottom with a shadow and the hairline
+// Web/PWA: the bar becomes a floating rounded pill (the Slate look) — inset from
+// the edges, rounded, lifted off the bottom with a shadow and the hairline
 // top-highlight. iOS keeps its blurred floating bar; Android keeps the opaque
-// bar. Kept non-absolute so React Navigation still reserves its space and scene
-// content clears it without manual inset maths.
-const WEB_PILL_GAP = 6;
-const WEB_PILL_HEIGHT = 60;
-const WEB_PILL_RADIUS = 22;
-// React Navigation's BottomTabBar adds `paddingBottom: spacing/2 + insets.bottom`
-// inside the bar. On a home-indicator device that pushes the icons to the top of
-// our fixed-height pill and, with our own marginBottom, double-counts the safe
-// area so the bar floats far too high. We override the inner vertical padding to
-// a small symmetric value so the icons stay centred, and clear the indicator
-// once via marginBottom.
-const WEB_PILL_PAD = 8;
+// bar. The pill is `position: absolute` (like iOS) so React Navigation does NOT
+// reserve its space: the scene fills the full screen height and content scrolls
+// behind the pill, and the safe-area inset is applied exactly once via `bottom`.
+// Tab screens pad their scroll content by `useTabBarInset()` so the last row
+// clears it. Pill geometry lives in src/shared/theme/tabBar.ts.
 
 // The selected tab gets a translucent accent pill behind its icon (a Material-3
 // style active indicator), so the current tab reads at a glance beyond the
@@ -84,7 +83,7 @@ function TabBarIcon({ focused, children }: { focused: boolean; children: React.R
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const webPillBottom = (insets.bottom || 0) + WEB_PILL_GAP;
+  const pillBottom = webPillBottom(insets.bottom || 0);
 
   return (
     <Tabs
@@ -101,11 +100,13 @@ export default function TabsLayout() {
             }
           : isWeb
           ? {
-              marginHorizontal: layout.screenGutter,
-              marginBottom: webPillBottom,
+              position: 'absolute',
+              left: layout.screenGutter,
+              right: layout.screenGutter,
+              bottom: pillBottom,
               height: WEB_PILL_HEIGHT,
               // Override RN's `spacing/2 + insets.bottom` so the icons stay
-              // centred in the pill and the safe area isn't counted twice.
+              // centred in the pill; the safe area is applied once via `bottom`.
               paddingTop: WEB_PILL_PAD,
               paddingBottom: WEB_PILL_PAD,
               borderRadius: WEB_PILL_RADIUS,
